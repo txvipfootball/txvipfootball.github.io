@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>喵签 · 签文监工</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#1a1218;color:#f5eef2;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh;padding:20px 16px 32px}
+.card{max-width:400px;width:100%;margin:0 auto 14px;background:#2a1e25;border-radius:16px;padding:22px 20px;box-shadow:0 8px 32px rgba(0,0,0,.4)}
+h1{font-size:20px;margin-bottom:4px}
+.sub{font-size:13px;color:#c9b8c0;line-height:1.5}
+.cat{font-size:40px;margin-bottom:8px}
+.stat{font-size:13px;color:#9b8490;margin-top:10px}
+a.btn{display:inline-block;margin-top:14px;padding:10px 24px;background:#ff6b8a;color:#1a1218;text-decoration:none;border-radius:22px;font-weight:600;font-size:14px}
+a.btn:active{transform:scale(.97)}
+a.btn.ghost{background:transparent;color:#ff6b8a;border:1.5px solid #ff6b8a;margin-left:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{color:#8a7580;font-weight:500;text-align:left;padding:6px 4px;border-bottom:1px solid #3d2c36;font-size:12px}
+td{padding:8px 4px;border-bottom:1px solid #2f232b;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+.ball{display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;font-size:12px;font-weight:700;margin-right:3px;margin-top:2px}
+.bR{background:#ff4d4d;color:#fff}.bB{background:#4d8cff;color:#fff}
+.lv{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600}
+.lv0{background:#3a2d33;color:#ff6b8a}
+.lv1{background:#2d3a2f;color:#7ec98a}
+.lv2{background:#333a2d;color:#c9c27e}
+.lv3{background:#2f3540;color:#8ab4f8}
+.lv4{background:#3d2d33;color:#e8a2c8}
+.empty{color:#8a7580;font-size:13px;padding:14px 0;text-align:center}
+footer{max-width:400px;margin:0 auto;text-align:center;color:#8a7580;font-size:11px;line-height:1.8}
+footer a{color:#c9b8c0}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="cat">🐱</div>
+  <h1>签文监工</h1>
+  <p class="sub">盯着开奖机，抽最新签文。双色球 + 大乐透，每期自动刷新。</p>
+  <div id="watchBox" class="empty">正在加载监工看板…</div>
+  <div class="stat" id="updated"></div>
+  <a class="btn" href="/assets/">去抽一签</a><a class="btn ghost" href="#" id="refreshBtn">刷新数据</a>
+</div>
+<footer>数据：中国福利彩票 · 体育彩票官网 · 仅娱乐参考<br><a href="/assets/">喵签 Oracle</a> · <a href="https://txvipfootball.github.io/assets/">/assets/</a></footer>
+<script>
+const SSQ='https://webapi.sporttery.cn/gateway/lottery/getHistoryPageListV1.qry?lottery=ssq&provinceId=000&pageSize=5&isVerify=false&pageNo=1';
+const DLT='https://webapi.sporttery.cn/gateway/lottery/getHistoryPageListV1.qry?lottery=dlt&provinceId=000&pageSize=5&isVerify=false&pageNo=1';
+const LEVELS=['大吉','吉','中','小吉','凶'];
+
+function ball(v,type){const n=String(v).padStart(2,'0');return '<span class="ball '+(type==='b'?'bB':'bR')+'">'+n+'</span>';}
+function lvBadge(i){return '<span class="lv lv'+i+'">'+LEVELS[i]+'</span>';}
+function hash(s){let h=7;for(let i=0;i<s.length;i++){h=((h<<5)-h+s.charCodeAt(i))|0}return Math.abs(h);}
+function fmtDraw(it){
+  const d=new Date(it.lotteryDrawTime);
+  const date=(d.getMonth()+1)+'/'+d.getDate();
+  const nums=it.lotteryDrawResult.split(',').map(Number);
+  let balls, extra, signIdx;
+  if(it.lotteryName==='双色球'){
+    balls=nums.slice(0,6).map(v=>ball(v,'r')).join('');
+    extra=ball(nums[6],'b');
+    signIdx=nums[6]%5;
+  }else{
+    balls=nums.slice(0,5).map(v=>ball(v,'r')).join('');
+    extra=ball(nums[5],'b')+ball(nums[6],'b');
+    signIdx=(nums[5]+nums[6])%5;
+  }
+  return {date,balls,extra,signIdx,drawNo:it.lotteryDrawIssue};
+}
+async function load(){
+  const box=document.getElementById('watchBox');
+  try{
+    const [r1,r2]=await Promise.all([fetch(SSQ),fetch(DLT)]);
+    const j1=await r1.json(), j2=await r2.json();
+    const rows1=j1.value.list.map(fmtDraw), rows2=j2.value.list.map(fmtDraw);
+    box.innerHTML=renderTable(rows1,'双色球')+renderTable(rows2,'大乐透');
+    document.getElementById('updated').textContent='更新于 '+new Date().toLocaleString('zh-CN',{hour12:false});
+  }catch(e){
+    box.innerHTML='<div class="empty">监工失联了：'+(e.message||e)+'<br>点下方「刷新数据」重试</div>';
+  }
+}
+function renderTable(rows,name){
+  const trs=rows.map(r=>{
+    return '<tr><td><b>'+r.date+'</b><br><small style="color:#8a7580">'+r.drawNo+'</small></td>'+
+      '<td>'+r.balls+(r.extra?'<br>'+r.extra:'')+'</td>'+
+      '<td>'+lvBadge(r.signIdx)+'</td></tr>';
+  }).join('');
+  return '<table><tr><th colspan="3">'+name+'</th></tr>'+
+    '<tr><th>期</th><th>号码</th><th>签运</th></tr>'+trs+'</table>';
+}
+document.getElementById('refreshBtn').onclick=function(e){e.preventDefault();load();};
+load();
+setInterval(load, 10*60*1000);
+</script>
+</body>
+</html>
