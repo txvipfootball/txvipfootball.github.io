@@ -1,308 +1,107 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>宠灵签 · Pet Oracle</title>
+<title>喵籤 · Felinemoon</title>
 <style>
-:root{
-  --bg:#0e1017;
-  --bg2:#151824;
-  --card:#1a1f2e;
-  --line:#2a3048;
-  --ink:#e8ecf6;
-  --muted:#8a93ad;
-  --gold:#f5c773;
-  --rose:#ff7aa2;
-  --cyan:#5fe3d0;
-  --violet:#b48cff;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{min-height:100%}
-body{
-  font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
-  color:var(--ink);
-  background:
-    radial-gradient(1200px 600px at 50% -10%, #1c2440 0%, transparent 60%),
-    radial-gradient(800px 500px at 80% 110%, #241a33 0%, transparent 55%),
-    var(--bg);
-  display:flex;flex-direction:column;align-items:center;
-  padding:28px 18px 40px;
-}
-.wrap{width:100%;max-width:420px}
-header{text-align:center;margin-bottom:22px}
-.mark{font-size:34px;letter-spacing:2px}
-h1{font-size:1.5rem;font-weight:800;letter-spacing:4px;margin:8px 0 4px;
-   background:linear-gradient(90deg,var(--gold),var(--rose) 55%,var(--cyan));
-   -webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--muted);font-size:.85rem;line-height:1.7}
-
-/* pet grid */
-.pet-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 6px}
-.pet{background:var(--card);border:1.5px solid var(--line);border-radius:14px;
-     padding:12px 4px;text-align:center;cursor:pointer;transition:.18s;user-select:none}
-.pet:active{transform:scale(.95)}
-.pet .e{font-size:26px;display:block;margin-bottom:4px;filter:saturate(1.1)}
-.pet .n{font-size:.78rem;color:var(--muted)}
-.pet.on{border-color:var(--gold);background:linear-gradient(180deg,#2a2336,#1a1f2e);
-        box-shadow:0 0 0 3px rgba(245,199,115,.12),0 8px 24px rgba(245,199,115,.14)}
-.pet.on .n{color:var(--ink)}
-.hint{color:var(--muted);font-size:.78rem;text-align:center;margin-top:8px}
-
-/* actions */
-.actions{display:flex;gap:10px;margin:16px 0 4px}
-.actions button{flex:1;border:none;border-radius:12px;padding:13px 6px;font-size:.9rem;
-   font-weight:700;cursor:pointer;transition:.15s;font-family:inherit}
-.actions button:active{transform:scale(.97)}
-.b-draw{background:linear-gradient(90deg,var(--gold),#e69a5a);color:#231a10}
-.b-combine{background:transparent;color:var(--cyan);border:1.5px solid var(--cyan)}
-
-/* result */
-.result{background:var(--card);border:1px solid var(--line);border-radius:18px;
-   padding:24px 20px;margin-top:16px;display:none;animation:pop .4s}
-.result.show{display:block}
-@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
-.r-top{display:flex;align-items:center;justify-content:space-between}
-.r-pet{font-size:.85rem;color:var(--muted)}
-.level{font-size:1.7rem;font-weight:800;letter-spacing:2px}
-.level.大吉{color:var(--gold)}.level.吉{color:var(--cyan)}
-.level.中{color:var(--muted)}.level.小吉{color:var(--violet)}.level.凶{color:var(--rose)}
-.r-title{font-size:1.15rem;font-weight:700;margin:14px 0 8px;color:var(--ink)}
-.r-text{line-height:1.9;font-size:.92rem;color:#c4ccdf;white-space:pre-line}
-.r-advice{margin-top:14px;padding:12px 14px;border-left:3px solid var(--gold);
-   background:rgba(245,199,115,.07);border-radius:0 10px 10px 0;font-size:.85rem;color:var(--muted)}
-.r-advice b{color:var(--gold);font-weight:700}
-
-/* streak */
-.streak{display:flex;align-items:center;justify-content:space-between;
-   background:var(--bg2);border:1px solid var(--line);border-radius:14px;
-   padding:12px 16px;margin-top:16px;font-size:.82rem}
-.streak .lab{color:var(--muted)}
-.streak .num{font-size:1.35rem;font-weight:800;color:var(--gold)}
-
-/* codex */
-.codex{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
-.cell{aspect-ratio:1;background:var(--bg2);border:1px solid var(--line);border-radius:10px;
-   display:flex;align-items:center;justify-content:center;font-size:1.2rem;filter:grayscale(1) opacity(.35);transition:.2s}
-.cell.lit{filter:none;background:linear-gradient(180deg,#2a2336,#1a1f2e);
-   border-color:var(--gold);box-shadow:0 0 14px rgba(245,199,115,.25)}
-
-footer{margin-top:26px;text-align:center;color:var(--muted);font-size:.72rem;line-height:1.9}
-footer a{color:var(--rose);text-decoration:none}
-.share-row{display:flex;gap:8px;margin-top:14px}
-.share-row button{flex:1;background:transparent;border:1px solid var(--line);color:var(--muted);
-   border-radius:10px;padding:9px;font-size:.8rem;cursor:pointer;font-family:inherit}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,sans-serif;min-height:100vh;padding:20px;background:linear-gradient(160deg,#1e1651,#140e38 60%,#0d0824);display:flex;flex-direction:column;align-items:center}
+.langbar{position:fixed;top:14px;right:14px;z-index:50;display:flex;gap:4px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:4px}
+.lang{border:none;background:transparent;color:rgba(255,255,255,.5);font:600 12px system-ui;padding:4px 7px;border-radius:7px;cursor:pointer}
+.lang.on{background:#6c5ce7;color:#fff}
+h1{font-size:38px;margin:36px 0 6px;color:#fff;text-shadow:0 0 20px rgba(108,92,231,.6)}
+.sub{color:rgba(255,255,255,.55);margin-bottom:24px;font-size:14px}
+.pets{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:18px}
+.pet{border:none;background:rgba(255,255,255,.05);color:rgba(255,255,255,.7);border-radius:14px;padding:14px 18px;font-size:24px;cursor:pointer;transition:all .2s}
+.pet.on{background:rgba(108,92,231,.35);color:#fff;box-shadow:0 0 14px rgba(108,92,231,.5)}
+.pet:active{transform:scale(.93)}
+.btns{display:flex;gap:10px;margin-bottom:20px}
+.go,.pair{border:none;border-radius:12px;padding:12px 28px;font-size:16px;cursor:pointer;transition:all .2s}
+.go{background:linear-gradient(135deg,#6c5ce7,#a855f7);color:#fff}
+.go:active,.pair:active{transform:scale(.96)}
+.pair{background:rgba(255,255,255,.08);color:rgba(255,255,255,.7)}
+.result{width:100%;max-width:480px;min-height:100px;padding:24px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:18px}
+.result .lv{font-size:12px;letter-spacing:2px;color:#fbbf24;margin-bottom:10px}
+.result .tt{font-size:22px;font-weight:700;color:#fff;margin-bottom:10px}
+.result .tx{font-size:15px;line-height:1.7;color:rgba(255,255,255,.75)}
+.days{margin-top:14px;font-size:13px;color:rgba(255,255,255,.4)}
+.foot{margin-top:30px;font-size:12px;color:rgba(255,255,255,.35);text-align:center;line-height:2}
+.foot a{color:#a5b4fc}
+.shake{animation:shk .45s}
+@keyframes shk{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="mark">🐾</div>
-    <h1>宠灵签 · Pet Oracle</h1>
-    <p class="sub">选一只宠物，让它替你说今天的运势。<br>也可合双宠，问一段缘分。</p>
-  </header>
-
-  <div class="pet-grid" id="grid"></div>
-  <div class="hint" id="hint">点上方宠物选中，再抽一支签</div>
-
-  <div class="actions">
-    <button class="b-draw" id="drawBtn">抽一支</button>
-    <button class="b-combine" id="combBtn">合双宠</button>
-  </div>
-
-  <div class="result" id="result"></div>
-
-  <div class="streak">
-    <span class="lab">连签天数</span>
-    <span class="num" id="streak">0</span>
-  </div>
-
-  <div class="codex" id="codex" style="display:none"></div>
-
-  <footer>
-    宠灵签 · 仅娱乐参考<br>
-    <a href="/">返回监工看板</a>
-  </footer>
+<div class="langbar" id="lb"></div>
+<h1>喵籤</h1>
+<div class="sub" id="sub"></div>
+<div class="pets" id="pets"></div>
+<div class="btns">
+<button class="go" id="goBtn"></button>
+<button class="pair" id="pairBtn"></button>
 </div>
-
+<div class="result" id="res" style="display:none">
+<div class="lv" id="lv"></div>
+<div class="tt" id="tt"></div>
+<div class="tx" id="tx"></div>
+<div class="days" id="days"></div>
+</div>
+<div class="foot">喵籤 · Felinemoon · <span id="ent"></span><br><a href="/" id="bk"></a></div>
 <script>
-/* ---- 数据 ---- */
-const PETS=[
-  {id:'cat',e:'🐱',n:'猫'},
-  {id:'dog',e:'🐶',n:'狗'},
-  {id:'rabbit',e:'🐰',n:'兔'},
-  {id:'hamster',e:'🐹',n:'鼠'},
-  {id:'bird',e:'🐦',n:'鸟'},
-  {id:'fish',e:'🐟',n:'鱼'},
-  {id:'chicken',e:'🐔',n:'鸡'},
-  {id:'pig',e:'🐷',n:'猪'}
-];
-const LEVELS=['大吉','吉','中','小吉','凶'];
-const SIGNS={
-  大吉:[
-    '顺水行舟，所求皆如愿。今日放手去做，结果比你想象中更好。',
-    '贵人暗助，难题自解。别犹豫，迈出那一步。',
-    '财气临门，喜事将近。宜开口、宜表达、宜把想做的事说出口。'
-  ],
-  吉:[
-    '稳中有进，小有收获。把眼前事做扎实，后面的好运会接着来。',
-    '心气正顺，适合谈事、适合联络。一句关心的话能暖一个人很久。',
-    '旧事翻新的转机。之前卡住的，今天松一口气。'
-  ],
-  中:[
-    '不温不火，平平稳稳。今天别冒险，守住本分就是赢。',
-    '事缓则圆。别急，节奏慢一点，结果反而更稳。',
-    '得失参半。先问自己真正要什么，再决定要不要追。'
-  ],
-  小吉:[
-    '微光不灭，慢慢来。小进步攒起来，就是大运气。',
-    '适合收尾、适合整理。把该还的还了，腾出空间。',
-    '低调做事，少说多做。今天藏锋芒最稳妥。'
-  ],
-  凶:[
-    '今日宜静不宜动。别签单、别起冲突，先按住。',
-    '逆风天，退一步不丢人。休息、陪伴、充电，都是正事。',
-    '小心冲动消费和口角。重要的事留到明天再说。'
-  ]
-};
-const ADVICE={
-  大吉:['行动','表达','启动'],
-  吉:['深耕','联络','翻旧'],
-  中:['守成','放缓','自问'],
-  小吉:['收尾','整理','藏锋'],
-  凶:['静养','陪伴','按住']
-};
-const COMBINES=[
-  '气场相合，搭档顺。适合一起把一件事做完。',
-  '一刚一柔，互补。有摩擦但磨完更亮。',
-  '各怀心思，先别绑太紧。留点距离更舒服。',
-  '缘分偏淡，强求易累。各自精彩反而好。',
-  '彼此点亮，越处越顺。值得多花时间。'
-];
-
-/* ---- 状态 ---- */
-let sel=[];       // 选中 id
-const KEY='pet_oracle_streak';
-const KEY2='pet_oracle_codex';
-const today=new Date().toISOString().slice(0,10);
-
-const $=s=>document.querySelector(s);
-const grid=$('#grid'),result=$('#result'),hint=$('#hint');
-
-/* render pets */
-grid.innerHTML=PETS.map(p=>`<div class="pet" data-id="${p.id}"><span class="e">${p.e}</span><span class="n">${p.n}</span></div>`).join('');
-grid.addEventListener('click',e=>{
-  const el=e.target.closest('.pet');if(!el)return;
-  const id=el.dataset.id;
-  if(combineMode){
-    if(id===sel[0]){/*toggle first*/sel=[id];el.classList.add('on');hint='再选第二只';}
-    else if(sel.length===1&&id!==sel[0]){sel=[sel[0],id];el.classList.add('on');hint='点「合双宠」看缘分';}
-  }else{
-    document.querySelectorAll('.pet').forEach(x=>x.classList.remove('on'));
-    sel=[id];el.classList.add('on');
-    hint='点「抽一支」出签';
-  }
-});
-
-let combineMode=false;
-$('#combBtn').addEventListener('click',()=>{
-  combineMode=true;
-  document.querySelectorAll('.pet').forEach(x=>x.classList.remove('on'));
-  sel=[];hint='先选第一只宠物';
-});
-$('#drawBtn').addEventListener('click',()=>{
-  combineMode=false;
-  if(sel.length<1){hint='先选一只宠物';return;}
-  drawOne();
-});
-$('#combBtn').addEventListener('click',()=>{});
-
-function pick(){return SIGNS[LEVELS[Math.floor(Math.random()*5)]]}
-
-function drawOne(){
-  const lv=LEVELS[Math.floor(Math.random()*LEVELS.length)];
-  const pool=SIGNS[lv];
-  const text=pool[Math.floor(Math.random()*pool.length)];
-  const adv=ADVICE[lv][Math.floor(Math.random()*ADVICE[lv].length)];
-  const pet=PETS.find(p=>p.id===sel[0]);
-  showResult({
-    pet:`${pet.e} ${pet.n}`,
-    lv, text, adv,
-    combine:false
-  });
-  bumpStreak();
-  lightCodex();
-}
-
-function combineTwo(){
-  if(sel.length<2){hint='先选两只不同的宠物（点宠物，再点合双宠模式）';return;}
-  const a=PETS.find(p=>p.id===sel[0]);
-  const b=PETS.find(p=>p.id===sel[1]);
-  if(a.id===b.id){hint='要选两只不同的';return;}
-  const lv=LEVELS[Math.floor(Math.random()*LEVELS.length)];
-  const text=COMBINES[Math.floor(Math.random()*COMBINES.length)];
-  showResult({
-    pet:`${a.e} ${a.n} × ${b.e} ${b.n}`,
-    lv, text,
-    adv:ADVICE[lv][0],
-    combine:true
-  });
-  bumpStreak();
-}
-$('#combBtn').addEventListener('click',combineTwo);
-
-function showResult(o){
-  result.innerHTML=`
-    <div class="r-top">
-      <div class="r-pet">${o.pet}</div>
-      <div class="level ${o.lv}">${o.lv}</div>
-    </div>
-    <div class="r-title">${o.combine?'双宠合签':'今日之签'}</div>
-    <div class="r-text">${o.text}</div>
-    <div class="r-advice"><b>宜 · ${o.adv}</b> —— 这是今天最该做的一件事。</div>
-    <div class="share-row">
-      <button id="copyBtn">复制签文</button>
-      <button id="againBtn">再抽一次</button>
-    </div>`;
-  result.classList.add('show');
-  hint='';
-  $('#copyBtn').addEventListener('click',async()=>{
-    const t=`【宠灵签 · ${o.lv}】${o.pet}\n${o.text}\n宜·${o.adv}`;
-    try{await navigator.clipboard.writeText(t);toast('已复制');}catch(e){toast('复制失败');}
-  });
-  $('#againBtn').addEventListener('click',()=>{result.classList.remove('show');});
-}
-
-function toast(s){hint=s;}
-
-/* streak: count distinct days, +1 today if new */
-function bumpStreak(){
-  const rec=JSON.parse(localStorage.getItem(KEY)||'{}');
-  const days=Object.keys(rec);
-  if(rec[today])return;
-  rec[today]=1;
-  localStorage.setItem(KEY,JSON.stringify(rec));
-  $('#streak').textContent=Object.keys(rec).length;
-}
-function loadStreak(){
-  const rec=JSON.parse(localStorage.getItem(KEY)||'{}');
-  $('#streak').textContent=Object.keys(rec).length;
-}
-
-/* codex: light cells as days grow */
-function lightCodex(){
-  const days=JSON.parse(localStorage.getItem(KEY)||'{}');
-  const n=Object.keys(days).length;
-  const box=$('#codex');
-  box.style.display='grid';
-  if(!box.children.length){
-    box.innerHTML=Array.from({length:12},()=>`<div class="cell">🐾</div>`).join('');
-  }
-  [...box.children].forEach((c,i)=>c.classList.toggle('lit',i<n));
-}
-
-loadStreak();
-lightCodex();
+var L={en:{sub:'Pick a pet and let it tell your fortune for today.',go:'抽一支簽',pair:'合雙寵',ent:'For entertainment only',bk:'返回監工看板',days:'連簽天數',lv:'等級',none:'未選'},
+zh:{sub:'選一隻寵物，讓它替你說今天的運勢。',go:'抽一支簽',pair:'合雙寵',ent:'僅娛樂參考',bk:'返回監工看板',days:'連簽天數',lv:'等級',none:'未選'},
+ja:{sub:'ペットを選んで、今日の運勢を代わりに佔ってもらおう。',go:'一抽うつ',pair:'二匹の組み合わせ',ent:'お遊び參考',bk:'監工ボードへ戻る',days:'連チャン日數',lv:'ランク',none:'未選択'},
+ko:{sub:'동물을 고르고, 오늘의 운세를 대신 말하게 하세요.',go:'한 장 뽑기',pair:'둘 합하기',ent:'오락용 참고',bk:'감독판으로',days:'연속 날짜',lv:'등급',none:'미선택'},
+fr:{sub:'Choisis un animal et laisse-le te dire ta fortune.',go:'Tirer un batô',pair:'Deux ensemble',ent:'Pour s\u2019amuser',bk:'Retour au panneau',days:'J\u00e9es de suite',lv:'Niveau',none:'Non choisi'},
+es:{sub:'Elige una mascota y que ella cuente tu fortuna.',go:'Sacar una',pair:'Dos juntas',ent:'Solo entretenimiento',bk:'Volver al panel',days:'D\u00edas seguidos',lv:'Nivel',none:'No elegido'}};
+var PETS=[{e:'\uD83D\uDC31',z:'貓',j:'貓',k:'고양이',f:'Chat',s:'Gato'},
+{e:'\uD83D\uDC36',z:'狗',j:'犬',k:'개',f:'Chien',s:'Perro'},
+{e:'\uD83D\uDC30',z:'兔',j:'兎',k:'토끼',f:'Lapin',s:'Conejo'},
+{e:'\uD83D\uDC39',z:'鼠',j:'鼠',k:'쥐',f:'Rat',s:'Ratón'},
+{e:'\uD83D\uDC26',z:'鳥',j:'鳥',k:'새',f:'Oiseau',s:'Pájaro'},
+{e:'\uD83D\uDC1F',z:'魚',j:'魚',k:'물고기',f:'Poisson',s:'Pez'},
+{e:'\uD83D\uDC14',z:'雞',j:'鶏',k:'닭',f:'Poulet',s:'Gallo'},
+{e:'\uD83D\uDC37',z:'豬',j:'豚',k:'돼지',f:'Cochon',s:'Cerdo'}];
+// 籤文 6語言：每級 {lv,tt,tx} 全六語
+var SIGNS=[
+{lv:{en:'Grande fortune',zh:'大吉',ja:'大吉',ko:'대길',fr:'Grande chance',es:'Gran fortuna'},
+ tt:{en:'Fluffy cat\'s morning stretch',zh:'炸毛貓晨間伸懶腰',ja:'モジャ貓の朝の伸び',ko:'푸스 고양이의 아침 스트레칭',fr:'Étirement matinal du chat hirsute',es:'Estrategia de la mañana del gato esponjado'},
+ tx:{en:'Grip what you can, the rest follows on its own.',zh:'抓得住什麼就抓，剩下的自會跟來。',ja:'摑めるものを摑め、殘りは勝手に付いてくる。',ko:'쥘 수 있는 건 쥐고, 나머지는 저절로 따라온다.',fr:'Saisis ce qui est tenable, le reste suivra.',es:'Agarra lo que puedas, lo demás llegará.'}},
+{lv:{en:'Fortune',zh:'吉',ja:'吉',ko:'길',fr:'Bonne chance',es:'Fortuna'},
+ tt:{en:'Slow blink, a quiet good omen',zh:'慢瞇，安靜的吉兆',ja:'ゆっくり瞬き、靜かな吉兆',ko:'느린 깜빡임, 조용한 길조',fr:'Clignement lent, bon signe discret',es:'Parpadeo lento, buen presagio discreto'},
+ tx:{en:'Good things mostly come on the current; no need to chase.',zh:'好大都是順著水流來的，不用追。',ja:'良いことは大抵流れに乗ってくるので、追わなくていい。',ko:'좋은 것 대부분은 물살 따라 오니, 쫓지 마.',fr:'Le bon arrive avec le courant, inutile de courir.',es:'Lo bueno llega con la corriente, no hace falta correr.'}},
+{lv:{en:'Middle',zh:'中',ja:'中',ko:'중',fr:'Moyen',es:'Media'},
+ tt:{en:'Half-open eyes, watching without joining',zh:'半瞇眼，看熱鬧不湊熱鬧',ja:'目半分、賑わいは見守るだけ',ko:'반쯤 뜬 눈, 분위기는 지켜만 봄',fr:'Mi-fermé, regarde sans participer',es:'A media luz, mira sin intervenir'},
+ tx:{en:'Small things have sweet spots; do not get greedy.',zh:'小事有甜點，別貪大。',ja:'小さなことには甘い部分がある、欲張らないで。',ko:'작은 일엔 달콤한 부분이 있으니, 크게 욕심내지 마.',fr:'Petites choses, points sucr\u00e9s, ne sois pas avide.',es:'En lo pequeño hay dulzura, no codicies lo grande.'}},
+{lv:{en:'Minor misfortune',zh:'小兇',ja:'小兇',ko:'소흉',fr:'Petite chance',es:'Pequeña mala suerte'},
+ tt:{en:'Fluffy alert, keep it low today',zh:'炸毛預警，今日收著點',ja:'モジャ注意、今日は低めに',ko:'푸스 경고, 오늘은 낮추자',fr:'Alerte hirsute, reste discret aujourd\u2019hui',es:'Alerta esponjada, hoy bajo perfil'},
+ tx:{en:'Better to do less today; hold back a bit.',zh:'今日少事為佳，收著點。',ja:'今日は少なければよい、少し引っ込めよう。',ko:'오늘은 일이 적을수록 좋으니, 살짝 거두자.',fr:'Mieux vaut peu de choses aujourd\u2019hui, retiens-toi.',es:'Hoy menos es más, contrólalo.'}},
+{lv:{en:'Misfortune',zh:'兇',ja:'兇',ko:'흉',fr:'Mauvaise chance',es:'Mala suerte'},
+ tt:{en:'Tail tucked, wait quietly',zh:'收尾巴，靜等',ja:'尻尾を巻いて靜かに待つ',ko:'꼬리를 감추고 조용히 기다려',fr:'Queue repli\u00e9e, attends en silence',es:'Cola guardada, espera en silencio'},
+ tx:{en:'Wait quietly, do not touch it; the wave will recede on its own.',zh:'靜靜等，別動它，浪自會退。',ja:'靜かに待ち、手を出さない、波は勝手に引く。',ko:'조용히 기다려, 건드리지 마, 파도는 저절로 빠진다.',fr:'Attends en silence, ne touche pas, la vague recule seule.',es:'Espera en silencio, no lo toques, la ola bajará sola.'}}];
+// 合雙寵
+var COMBINES={
+'cat-dog':{lv:{en:'Fortune',zh:'吉',ja:'吉',ko:'길',fr:'Bonne chance',es:'Fortuna'},tt:{en:'Cat and dog, a calm pair',zh:'貓狗，安靜的組合',ja:'貓と犬、穏やかな組み合わせ',ko:'고양이와 개, 조용한 조합',fr:'Chat et chien, duo apaisé',es:'Gato y perro, terna tranquila'},tx:{en:'Different in style, but able to get along; keep the boundary.',zh:'性格不同，但能處，留個界。',ja:'性格は違っても仲良し、境界をキープ。',ko:'성격은 달라도 잘 지내니, 경계를 남겨둬.',fr:'Différents mais en accord, garde la frontière.',es:'Distintas pero en armonía, marca el límite.'}},
+'cat-rabbit':{lv:{en:'Fortune',zh:'吉',ja:'吉',ko:'길',fr:'Bonne chance',es:'Fortuna'},tt:{en:'Two gentle ones',zh:'兩隻溫柔',ja:'優しい二匹',ko:'온순한 두 마리',fr:'Deux doux',es:'Dos suaves'},tx:{en:'Quiet and complementary, very well-suited.',zh:'安靜互補，很合。',ja:'靜かで相補的、非常に合いやすい。',ko:'조용하고 상호보완해서, 아주 잘 어울려.',fr:'Discrets et complémentaires, très compatibles.',es:'Tranquilas y complementarias, muy compatibles.'}},
+'dog-rabbit':{lv:{en:'Middle',zh:'中',ja:'中',ko:'중',fr:'Moyen',es:'Media'},tt:{en:'Lively and gentle',zh:'活潑與安靜',ja:'元気で靜か',ko:'활발한 것과 조용한 것',fr:'Vif et calme',es:'Vivo y sereno'},tx:{en:'One leads, one rests; keep the pace.',zh:'一個領一個歇，節奏別斷。',ja:'一匹が進み一匹が休む、ペースを切らさないで。',ko:'한 마리가 이끌고 한 마리가 쉬니, 리듬 끊지 마.',fr:'Un mene, l\u2019autre se repose, garde le rythme.',es:'Una lidera, la otra descansa, mantén el ritmo.'}}};
+var lang='zh',pets=[],pair=false,combo=new Set();
+var lb=document.getElementById('lb');
+['en','zh','ja','ko','fr','es'].forEach(function(k){var b=document.createElement('button');b.className='lang'+(k===lang?' on':'');b.textContent=k.toUpperCase();b.id='l'+k;b.onclick=function(){setLang(k)};lb.appendChild(b);});
+function setLang(k){lang=k;['en','zh','ja','ko','fr','es'].forEach(function(x){document.getElementById('l'+x).classList.toggle('on',x===k)});apply();}
+var petsDiv=document.getElementById('pets');
+PETS.forEach(function(p,i){var b=document.createElement('button');b.className='pet';b.id='p'+i;b.onclick=function(){togglePet(i,b)};petsDiv.appendChild(b);});
+function togglePet(i,el){if(pair){if(combo.has(i))el.classList.remove('on'),combo.delete(i);else if(combo.size<2){combo.add(i);el.classList.add('on')}}else{if(el.classList.contains('on'))pets=[],el.classList.remove('on');else{pets=[i];PETS.forEach(function(_,j){document.getElementById('p'+j).classList.remove('on')});el.classList.add('on')}}}
+document.getElementById('pairBtn').onclick=function(){pair=!pair;this.style.background=pair?'rgba(168,85,247,.4)':'rgba(255,255,255,.08)';this.style.color=pair?'#fff':'rgba(255,255,255,.7)';combo.clear();};
+document.getElementById('goBtn').onclick=function(){this.classList.add('shake');var sel=pair?[...combo]:pets;if(!sel.length){show(null,'none');return}
+if(pair&&sel.length===2){var k=[Math.min(sel[0],sel[1]),Math.max(sel[0],sel[1])].join('-');show(COMBINES[k]||SIGNS[1],true)}
+else{show(SIGNS[Math.floor(Math.random()*5)],false)}
+setTimeout(function(){document.getElementById('goBtn').classList.remove('shake')},450);};
+function show(o,isPair){var r=document.getElementById('res');if(!o){r.style.display='block';document.getElementById('lv').textContent='';document.getElementById('tt').textContent=L[lang].none;document.getElementById('tx').textContent='';document.getElementById('days').textContent='';return}
+r.style.display='block';document.getElementById('lv').textContent=(isPair?L[lang].pair+' · ':'')+o.lv[lang];document.getElementById('tt').textContent=o.tt[lang];document.getElementById('tx').textContent=o.tx[lang];var d=(function(){try{return JSON.parse(localStorage.getItem('mq_days')||'0')}catch(e){return 0}})()+1;localStorage.setItem('mq_days',d);document.getElementById('days').textContent=L[lang].days+' '+d;}
+function apply(){document.getElementById('sub').textContent=L[lang].sub;document.getElementById('goBtn').textContent=L[lang].go;document.getElementById('pairBtn').textContent=L[lang].pair;document.getElementById('ent').textContent=L[lang].ent;document.getElementById('bk').textContent=L[lang].bk;
+PETS.forEach(function(p,i){var b=document.getElementById('p'+i);var key={'en':'e','zh':'z','ja':'j','ko':'k','fr':'f','es':'s'}[lang];b.textContent=p[key]})}
+apply();
 </script>
 </body>
 </html>

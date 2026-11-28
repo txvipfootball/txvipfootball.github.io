@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>喵签 · 签文监工</title>
+<title>喵簽 · 簽文監工</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#1a1218;color:#f5eef2;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh;padding:20px 16px 32px}
+body{background:#1a1218;color:#f5eef2;font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;min-height:100vh;padding:20px 16px 32px}
 .card{max-width:400px;width:100%;margin:0 auto 14px;background:#2a1e25;border-radius:16px;padding:22px 20px;box-shadow:0 8px 32px rgba(0,0,0,.4)}
 h1{font-size:20px;margin-bottom:4px}
 .sub{font-size:13px;color:#c9b8c0;line-height:1.5}
@@ -22,43 +22,77 @@ a.btn.ghost{background:transparent;color:#ff6b8a;border:1.5px solid #ff6b8a;marg
 .lv3{background:#2f3540;color:#8ab4f8}
 .lv4{background:#3d2d33;color:#e8a2c8}
 .signline{font-size:14px;color:#d8c8d0;text-align:center;margin:18px 0 4px;line-height:1.8}
-.empty{color:#8a7580;font-size:13px;padding:14px 0;text-align:center}
 footer{max-width:400px;margin:0 auto;text-align:center;color:#8a7580;font-size:11px;line-height:1.8}
 footer a{color:#c9b8c0}
+.langrow{display:flex;gap:5px;flex-wrap:wrap;margin-top:14px;justify-content:center}
+.langrow button{font-size:11px;padding:4px 9px;border-radius:10px;border:1px solid #4a3840;background:transparent;color:#c9b8c0;cursor:pointer}
+.langrow button.on{background:#ff6b8a;color:#1a1218;border-color:#ff6b8a;font-weight:600}
 </style>
 </head>
 <body>
 <div class="card">
   <div class="cat">🐱</div>
-  <h1>签文监工</h1>
-  <p class="sub">不盯开奖机了，只盯你今日该抽哪支签。点刷新，换一支。</p>
+  <h1 id="t">簽文監工</h1>
+  <p class="sub" id="sub"></p>
   <div id="watchBox">
     <div style="text-align:center;padding:14px 0">
-      <div class="signline" id="signLine">今日签运</div>
+      <div class="signline" id="signLine"></div>
       <div style="text-align:center;margin-top:8px"><span class="lv lv0" id="lvTag">…</span></div>
     </div>
   </div>
   <div class="stat" id="updated"></div>
-  <a class="btn" href="/assets/">去抽一签</a><a class="btn ghost" href="#" id="refreshBtn">换一支签</a>
+  <a class="btn" href="/assets/" id="goBtn"></a><a class="btn ghost" href="#" id="refreshBtn"></a>
+  <div class="langrow" id="langRow"></div>
 </div>
-<footer>喵签 · 签文监工 · 仅娱乐参考<br><a href="/assets/">喵签 Oracle</a> · <a href="https://txvipfootball.github.io/assets/">/assets/</a></footer>
+<footer><span id="f1"></span><br><a href="/assets/" id="f2"></a> · <a href="/oracle/" id="f3"></a></footer>
 <script>
-const LEVELS=[
-  {n:'大吉',t:'猫爪拍案：今日宜冲，手气正旺，别怂。'},
-  {n:'吉',  t:'尾巴翘起：顺势而为，好事多半会来。'},
-  {n:'中',  t:'半眯着眼：不功不过，稳住别浪。'},
-  {n:'小吉',t:'伸个懒腰：小事有甜头，别贪大。'},
-  {n:'凶',  t:'炸毛预警：今日多一事不如少一事，收着点。'},
-];
+const L={
+ en:{t:'Sign Watcher',sub:"No more checking the draw machine — just which sign to pull today. Tap refresh, get a new one.",go:'Draw a sign',refresh:'Another sign',f1:'MiaoQian · Sign Watcher · For fun only',f2:'MiaoQian Oracle',f3:'Pet Oracle',lvl:{0:'Great Fortune',1:'Fortune',2:'Neutral',3:'Minor Fortune',4:'Ill Omen'},sig:['Whisker tap: today is for the push, your hand is hot, don\u2019t chicken out.','Tail up: go with the flow, good things will mostly come.','Half-lidded: not great not bad, hold steady, don\u2019t get flashy.','Stretch: small things have a sweet side, don\u2019t greed for big.','Fur-up alert: fewer matters today is better, keep it low.'],'updated':'Updated '},
+ 'zh-TW':{t:'簽文監工',sub:'不盯開獎機了，只盯你今日該抽哪支簽。點刷新，換一支。',go:'去抽一簽',refresh:'換一支簽',f1:'喵簽 · 簽文監工 · 僅娛樂參考',f2:'喵簽 Oracle',f3:'寵靈簽',lvl:{0:'大吉',1:'吉',2:'中',3:'小吉',4:'兇'},sig:['貓爪拍案：今日宜衝，手氣正旺，別慫。','尾巴翹起：順勢而為，好事多半會來。','半瞇著眼：不功不過，穩住別浪。','伸個懶腰：小事有甜頭，別貪大。','炸毛預警：今日多一事不如少一事，收著點。'],'updated':'更新於 '},
+ ja:{t:'佔い監工',sub:'當選機は見ない。今日はどの籤を引くかだけを見張る。リフレッシュで新しいものを。',go:'一籤引く',refresh:'もう一発',f1:'喵簽 · 佔い監工 · 遊び用',f2:'喵簽 Oracle',f3:'ペット佔い',lvl:{0:'大吉',1:'吉',2:'中',3:'小吉',4:'兇'},sig:['貓の爪一拍：今日は攻めで、手つき絶好調、臆すな。','尾を上げる：流れに乗れ、良い事は大半來る。','半眼：悪くもよくもなく、落ち着いて浪すな。','伸びをする：小さな事に甘味、大きく欲張るな。','モゾモゾ警報：今日は少なければ少ないほど良い、控えめに。'],'updated':'更新 '},
+ ko:{t:'오리acle 감시',sub:'추첨기 안 보고, 오늘 어떤 점을 뽑을지만 감시. 새로고침으로 하나 더.',go:'점 뽑기',refresh:'하나 더',f1:'묘전 · 점 감시 · 재미용',f2:'묘전 Oracle',f3:'펫 점',lvl:{0:'대길',1:'길',2:'중',3:'소길',4:'흉'},sig:['발가락 탕: 오늘 공격, 손운 좋으니 겁내지 마.','꼬리를 올려: 흐름에 타서 좋은 일이 대부분 온다.','반 눈 감음: 나쁘지도 좋지도, 단단히 물줄 것만 노려라.','스트레칭: 작은 일엔 단맛, 크게 욕심내지 마.','푸스 경고: 오늘 일은 적을수록 좋음, 낮게.'],'updated':'업데이트 '},
+ fr:{t:'Gardien des Tiroirs',sub:"Plus de machine à tirage — juste quel signe tirer aujourd'hui. Rafraîchir pour un nouveau.",go:'Tirer un signe',refresh:'Un autre',f1:'MiaoQian · Gardien · Pour le plaisir',f2:'Oracle MiaoQian',f3:'Oracle Animal',lvl:{0:'Grande Chance',1:'Chance',2:'Neutre',3:'Petite Chance',4:'Mauvais Signe'},sig:['Souffle de moustache : aujourd\u2019i, fonce, la main est chaude, n\u2019aie pas peur.','Queue levée : laisse couler, les bonnes choses reviendront.','Œil mi-clos : ni bien ni mal, tiens bon.','Un étirement : les petites choses ont du sucré, ne sois pas gourmand.','Alerte poils hérissés : moins de choses aujourd\u2019i est mieux, reste discret.'],'updated':'Mis à jour '},
+ es:{t:'Vigilante de Oráculos',sub:'Ya no mirando la máquina — solo qué signo sacar hoy. Actualiza para uno nuevo.',go:'Sacar un signo',refresh:'Otro signo',f1:'MiaoQian · Vigilante · Solo entretenimiento',f2:'Oráculo MiaoQian',f3:'Oráculo Animal',lvl:{0:'Gran Fortuna',1:'Fortuna',2:'Neutro',3:'Pequeña Fortuna',4:'Malo'},sig:['Acariciando bigotes: hoy para empujar, la mano está caliente, no seas cobarde.','Cola arriba: deja ir, las buenas cosas volverán.','Ojo entreabierto: ni bien ni mal, mantén firme.','Un estiramiento: lo pequeño tiene dulzura, no seas codicioso.','Alerta de pelo erizado: menos cosas hoy es mejor, manten discreto.'],'updated':'Actualizado '},
+};
+const ORDER=['en','zh-TW','ja','ko','fr','es'];
+const LBL={en:'EN','zh-TW':'繁中',ja:'日本語',ko:'한국어',fr:'FR',es:'ES'};
+let cur='zh-TW';
+// 檢測瀏覽器語言
+(function(){
+  const al=(navigator.language||'').toLowerCase();
+  if(al.startsWith('ja'))cur='ja';
+  else if(al.startsWith('ko'))cur='ko';
+  else if(al.startsWith('fr'))cur='fr';
+  else if(al.startsWith('es'))cur='es';
+  else if(al.startsWith('zh'))cur='zh-TW';
+  else cur='en';
+})();
+function render(){
+  const x=L[cur];
+  document.getElementById('t').textContent=x.t;
+  document.getElementById('sub').textContent=x.sub;
+  document.getElementById('goBtn').textContent=x.go;
+  document.getElementById('refreshBtn').textContent=x.refresh;
+  document.getElementById('f1').textContent=x.f1;
+  document.getElementById('f2').textContent=x.f2;
+  document.getElementById('f3').textContent=x.f3;
+  document.documentElement.lang=cur;
+  document.title=(cur==='en')?'MiaoQian · Sign Watcher':(cur==='zh-TW'?'喵簽 · 簽文監工':'喵簽 · '+x.t);
+  // 語言切換器
+  const row=document.getElementById('langRow');row.innerHTML='';
+  ORDER.forEach(k=>{const b=document.createElement('button');b.textContent=LBL[k];b.className=k===cur?'on':'';b.onclick=()=>{cur=k;render();};row.appendChild(b);});
+  pick();
+}
 function pick(){
+  const x=L[cur];
   const i=Math.floor(Math.random()*5);
   document.getElementById('lvTag').className='lv lv'+i;
-  document.getElementById('lvTag').textContent=LEVELS[i].n;
-  document.getElementById('signLine').textContent=LEVELS[i].t;
-  document.getElementById('updated').textContent='更新于 '+new Date().toLocaleString('zh-CN',{hour12:false});
+  document.getElementById('lvTag').textContent=x.lvl[i];
+  document.getElementById('signLine').textContent=x.sig[i];
+  document.getElementById('updated').textContent=x.updated+new Date().toLocaleString(cur==='zh-TW'?'zh-TW':cur,{hour12:false});
 }
 document.getElementById('refreshBtn').onclick=function(e){e.preventDefault();pick();};
-pick();
+render();
 </script>
 </body>
 </html>

@@ -19,7 +19,7 @@ h1{font-size:2rem;margin-bottom:4px}
 @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 .sign-level{text-align:center;margin-bottom:12px}
 .sign-level .char{font-size:3rem;font-weight:700}
-.sign-level .char.大吉{color:#ffd700}.sign-level .char.吉{color:#7ecfa0}.sign-level .char.中{color:#8ab4d6}.sign-level .char.小吉{color:#c4a8e0}.sign-level .char.凶{color:#e87070}
+.sign-level .char.大吉{color:#ffd700}.sign-level .char.吉{color:#7ecfa0}.sign-level .char.中{color:#8ab4d6}.sign-level .char.小吉{color:#c4a8e0}.sign-level .char.兇{color:#e87070}
 .sign-title{text-align:center;font-size:1.1rem;margin-bottom:16px;color:var(--accent)}
 .sign-text{line-height:1.8;font-size:.95rem;margin-bottom:16px;white-space:pre-line}
 .section-label{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin:12px 0 6px}
@@ -33,7 +33,7 @@ h1{font-size:2rem;margin-bottom:4px}
 .codex-cell.lit{opacity:1;background:#3a2530}
 .pet-dialog{background:#2d1f28;border-left:3px solid var(--accent);padding:12px 16px;margin-top:16px;border-radius:0 12px 12px 0;font-size:.9rem;line-height:1.6}
 .pet-dialog .pet-name{font-weight:700;color:var(--accent);font-size:.8rem;margin-bottom:4px}
-/* —— 成图 / 合签 / 照片出签 —— */
+/* —— 成圖 / 合簽 / 照片出籤 —— */
 .extra-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;width:100%;max-width:400px}
 .extra-actions button{flex:1;min-width:120px;background:#2d1f28;border:1px solid var(--muted);color:var(--text);border-radius:10px;padding:10px 8px;cursor:pointer;font-size:.8rem;transition:.2s}
 .extra-actions button:hover{border-color:var(--accent)}
@@ -48,7 +48,7 @@ h1{font-size:2rem;margin-bottom:4px}
 .photo-panel input[type=file]{margin:8px 0;cursor:pointer}
 .photo-result{margin-top:12px;font-size:.9rem;line-height:1.6}
 .photo-result .sign-level .char{font-size:2rem}
-/* —— 语言切换 —— */
+/* —— 語言切換 —— */
 .lang-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px;width:100%;max-width:400px;justify-content:center}
 .lang-bar button{background:var(--card);border:1px solid var(--muted);color:var(--text);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:.75rem;transition:.2s}
 .lang-bar button.active{border-color:var(--accent);background:#3a2530}
@@ -84,14 +84,14 @@ h1{font-size:2rem;margin-bottom:4px}
   </div>
 </div>
 
-<!-- 🖼 签文成图 -->
+<!-- 🖼 籤文成圖 -->
 <div class="extra-actions" id="extraActions" style="display:none;margin-top:12px">
   <button onclick="makeSignImage()" data-i18n="btnImage">🖼 Save as Image</button>
   <button onclick="showMatch()" data-i18n="btnMatch">💞 Match Test</button>
   <button onclick="showPhoto()" data-i18n="btnPhoto">📸 Photo Sign</button>
 </div>
 
-<!-- 💞 合签·缘分 -->
+<!-- 💞 合簽·緣分 -->
 <div class="match-panel" id="matchPanel">
   <div class="section-label" data-i18n="matchTitle">Match · Affinity Test</div>
   <div class="match-pick">
@@ -104,7 +104,7 @@ h1{font-size:2rem;margin-bottom:4px}
   <div class="match-text" id="matchText"></div>
 </div>
 
-<!-- 📸 照片出签 -->
+<!-- 📸 照片出籤 -->
 <div class="photo-panel" id="photoPanel">
   <div class="section-label" data-i18n="photoTitle">Photo Sign · Local Only, Nothing Uploaded</div>
   <input type="file" id="photoInput" accept="image/*">
@@ -124,20 +124,20 @@ en:{label:'English',title:'MiaoQian',subtitle:'Draw a sign, let your pet speak f
   photoTitle:'Photo Sign · Local Only, Nothing Uploaded',
   sec:{love:'Love',work:'Work',money:'Money',health:'Health'},
   codex:'Collection',petLabel:'Pet speaks',localNote:'(Generated locally · photo not uploaded to any server)'},
-zh:{label:'中文',title:'喵签',subtitle:'抽一支签，让宠物替你说',
-  streak:'🔥 连续签到',labelSign:'签文',btnDraw:'再抽一支',btnTone:'换个口吻',
-  btnImage:'🖼 签文成图',btnMatch:'💞 合签·缘分',btnPhoto:'📸 照片出签',
-  matchTitle:'合签 · 测缘分',btnTest:'测一测',
-  photoTitle:'照片出签 · 本地读取，不出网',
-  sec:{love:'感情',work:'工作',money:'财运',health:'健康'},
-  codex:'签册图鉴',petLabel:'宠物开口',localNote:'（本地生成 · 照片未上传任何服务器）'},
+zh:{label:'中文',title:'喵籤',subtitle:'抽一支籤，讓寵物替你說',
+  streak:'🔥 連續簽到',labelSign:'籤文',btnDraw:'再抽一支',btnTone:'換個口吻',
+  btnImage:'🖼 籤文成圖',btnMatch:'💞 合簽·緣分',btnPhoto:'📸 照片出籤',
+  matchTitle:'合簽 · 測緣分',btnTest:'測一測',
+  photoTitle:'照片出籤 · 本地讀取，不出網',
+  sec:{love:'感情',work:'工作',money:'財運',health:'健康'},
+  codex:'籤冊圖鑑',petLabel:'寵物開口',localNote:'（本地生成 · 照片未上傳任何服務器）'},
 ja:{label:'日本語',title:'ニャオシエン',subtitle:'おみくじを引いて、ペットに代わりに話させて',
   streak:'🔥 ストリーク',labelSign:'おみくじ文',btnDraw:'もう一度引く',btnTone:'口調を変える',
-  btnImage:'🖼 画像で保存',btnMatch:'💞 相性テスト',btnPhoto:'📸 写真おみくじ',
+  btnImage:'🖼 畫像で保存',btnMatch:'💞 相性テスト',btnPhoto:'📸 寫真おみくじ',
   matchTitle:'相性 · 縁テスト',btnTest:'試す',
-  photoTitle:'写真おみくじ · ローカルのみ、アップロードなし',
-  sec:{love:'恋愛',work:'仕事',money:'金運',health:'健康'},
-  codex:'コレクション',petLabel:'ペットが話す',localNote:'（ローカル生成 · 写真はサーバーにアップロードされていません）'},
+  photoTitle:'寫真おみくじ · ローカルのみ、アップロードなし',
+  sec:{love:'戀愛',work:'仕事',money:'金運',health:'健康'},
+  codex:'コレクション',petLabel:'ペットが話す',localNote:'（ローカル生成 · 寫真はサーバーにアップロードされていません）'},
 ko:{label:'한국어',title:'먀오취엔',subtitle:'점을 뽑고, 반려동물이 대신 말하게 하세요',
   streak:'🔥 스트릭',labelSign:'점 문구',btnDraw:'다시 뽑기',btnTone:'톤 변경',
   btnImage:'🖼 이미지 저장',btnMatch:'💞 궁합 테스트',btnPhoto:'📸 사진 점',
@@ -174,29 +174,29 @@ const PETS=[
 ];
 
 const SIGNS=[
-{level:'大吉',title:{en:'Grand Fortune',zh:'上上签 · 桃花朵朵',ja:'上上 · 花開',ko:'대길 · 꽃피다',fr:'Grande chance',es:'Gran fortuna'},
+{level:'大吉',title:{en:'Grand Fortune',zh:'上上籤 · 桃花朵朵',ja:'上上 · 花開',ko:'대길 · 꽃피다',fr:'Grande chance',es:'Gran fortuna'},
 sections:{
 en:{love:'Love blooms like spring flowers. A special person is about to appear in your life, and fate is quietly weaving a new thread.',work:'Your skills will be seen. A promotion or new opportunity is on the horizon. Keep going, the light is at the end of the tunnel.',money:'Financial luck is rising. An unexpected bonus or windfall is on the way. Spend smart, but let yourself enjoy it too.',health:'Body and mind are in harmony. Now is the time to keep moving — a walk in the park will do wonders.'},
-zh:{love:'桃花朵朵开，贵人在侧。感情有进展，旧情难忘的新人悄悄入眼，别急着否定缘分。',work:'才华被看见，升职或新项目机会浮出水面。别闷头干，该开口时开口，贵人就在隔壁工位。',money:'财运抬头，意外进账的概率变大。钱包在膨胀，但别急着炫耀，先攒一波。',health:'身心舒展，是该动起来的时候。晨跑、瑜伽、公园散步，挑一个就坚持。'},
-ja:{love:'花のように愛が咲く。特別なお相手の影が見え始めます。運命がそっと糸を紡いでいる。',work:'実力が目立つ時期。昇格や新しい案件の兆し。黙々とやるだけなく、声を出す勇気が鍵。',money:'金運が上昇。思わぬ臨時収入の可能性。浪費には注意しつつ、たまのご褒美は OK。',health:'心も体も調子良し。公園を歩くだけで元気が蘇る。'},
+zh:{love:'桃花朵朵開，貴人在側。感情有進展，舊情難忘的新人悄悄入眼，別急着否定緣分。',work:'才華被看見，升職或新項目機會浮出水面。別悶頭幹，該開口時開口，貴人就在隔壁工位。',money:'財運抬頭，意外進賬的概率變大。錢包在膨脹，但別急着炫耀，先攢一波。',health:'身心舒展，是該動起來的時後。晨跑、瑜伽、公園散步，挑一個就堅持。'},
+ja:{love:'花のように愛が咲く。特別なお相手の影が見え始めます。運命がそっと糸を紡いでいる。',work:'実力が目立つ時期。昇格や新しい案件の兆し。黙々とやるだけなく、聲を出す勇気が鍵。',money:'金運が上昇。思わぬ臨時収入の可能性。浪費には注意しつつ、たまのご褒美は OK。',health:'心も體も調子良し。公園を歩くだけで元気が蘇る。'},
 ko:{love:'봄꽃처럼 사랑이 피어납니다. 특별한 상대의 실루엣이 보이기 시작해요. 인연이 조용히 스며들고 있어요.',work:'실력이 빛을 발하는 시기. 승진이나 새로운 프로젝트의 신호예요. 말없이만 하지 말고, 입을 열 땐 과감히 열어요.',money:'재물운이 상승 중이에요. 예상치 못한 수입의 가능성도 있어요. 탕비는 조심하되, 가끔의 보상쯤은 괜찮아요.',health:'몸도 마음도 편안한 상태예요. 움직여야 할 때예요 — 아침 러닝, 요가, 공원 산책, 하나 골라 꾸준히 해보세요.'},
 fr:{love:'L’amour s’ouvre comme une fleur de printemps. Une personne spéciale approche, et le destin tisse un fil nouveau.',work:'Vos talents seront vus. Une promotion ou une opportunité se profile. Continuez, la lumière est là.',money:'La chance financière monte. Un bonus inattendu arrive. Dépensez bien, mais savourez.',santé:'Corps et esprit en harmonie. Bougez — une promenade au parc fera des merveilles.'},
 es:{love:'El amor florece como flor de primavera. Una persona especial se acerca, y el destino teje un hilo nuevo.',work:'Tus talentos serán vistos. Un ascenso u oportunidad se perfila. Sigue, la luz está ahí.',money:'La suerte financiera sube. Un bono inesperado llega. Gasta bien, pero disfruta.',health:'Cuerpo y mente en armonía. Muévete — un paseo en el parque hará maravillas.'}
 }},
-{level:'吉',title:{en:'Good Fortune',zh:'中吉 · 稳中有升',ja:'中吉 · 安定',ko:'중길 · 안정',fr:'Bonne chance',es:'Buena fortuna'},
+{level:'吉',title:{en:'Good Fortune',zh:'中吉 · 穩中有升',ja:'中吉 · 安定',ko:'중길 · 안정',fr:'Bonne chance',es:'Buena fortuna'},
 sections:{
 en:{love:'Steady and warm. No fireworks, but the bond deepens quietly. A small gesture goes a long way.',work:'Progress is slow but sure. The project you’re tending will bear fruit. Don’t rush.',money:'Income is stable. No windfalls, but no leaks either. A good time to set a small savings goal.',health:'Energy is balanced. Eat regular meals, sleep in, and your body will thank you.'},
-zh:{love:'稳中有进，感情不激烈但越来越踏实。小动作比大承诺更打动对方。',work:'进度不快但稳，手上的项目会慢慢出成果。别急，别改方向。',money:'收入平稳，没有意外惊喜，但也没有漏洞。适合设个小目标存一笔。',health:'能量平衡，饮食规律睡眠充足，身体会给你正反馈。'},
-ja:{love:'安定して温かい。派手さはないが、絆が静かに深まる。小さな仕方が一番届く。',work:'進歩は遅いが確実。手がけている案件が実を結ぶ。急がないで。',money:'収入は安定。臨時収入もないが、漏れもない。小さな貯金目標に向かう好機。',health:'エネルギーがバランス良し。規則正しい食生活と睡眠が報われる。'},
+zh:{love:'穩中有進，感情不激烈但越來越踏實。小動作比大承諾更打動對方。',work:'進度不快但穩，手上的項目會慢慢出成果。別急，別改方向。',money:'收入平穩，沒有意外驚喜，但也沒有漏洞。適合設個小目標存一筆。',health:'能量平衡，飲食規律睡眠充足，身體會給你正反饋。'},
+ja:{love:'安定して溫かい。派手さはないが、絆が靜かに深まる。小さな仕方が一番屆く。',work:'進歩は遅いが確実。手がけている案件が実を結ぶ。急がないで。',money:'収入は安定。臨時収入もないが、漏れもない。小さな貯金目標に向かう好機。',health:'エネルギーがバランス良し。規則正しい食生活と睡眠が報われる。'},
 ko:{love:'안정적이고 따뜻해요. 화려함은 없지만, 유대가 조용히 깊어집니다. 작은 정성이 가장 큰 울림을 줍니다.',work:'진전이 느리지만 확실해요. 손에서 다뤄온 프로젝트가 열매를 맺을 거예요. 서두르지 마세요.',money:'수입은 안정적이에요. 예상치 없는 수익도, 새는 곳도 없어요. 작은 저축 목표가 좋을 때예요.',health:'에너지가 균형을 이뤄요. 규칙적인 식사와 수면이 보답할 거예요.'},
 fr:{love:'Stable et chaleureux. Pas de feux d’artifice, mais le lien se renforce en silence. Un petit geste vaut plus qu’une grande promesse.',work:'Le progrès est lent mais sûr. Le projet que vous cultivez portera ses fruits. Ne vous pressez pas.',money:'Revenu stable. Pas de surprise, mais pas de fuite non plus. Bon moment pour viser un petit objectif d’épargne.',health:'Énergie en équilibre. Mangez à heures régulières, dormez bien, votre corps vous remerciera.'},
 es:{love:'Estable y cálido. Sin fuegos artificiales, pero el vínculo se profundiza en silencio. Un pequeño gesto vale más que una gran promesa.',work:'El progreso es lento pero seguro. El proyecto que cultivas dará fruto. No te apresures.',money:'Ingreso estable. Sin sorpresas, pero sin fugas tampoco. Buen momento para fijar una meta pequeña de ahorro.',health:'Energía en equilibrio. Come a horas, duerme bien, tu cuerpo te lo agradecerá.'}
 }},
-{level:'中',title:{en:'Middle Sign',zh:'中签 · 平平淡淡',ja:'中 · 普通',ko:'중 · 보통',fr:'Moyenne chance',es:'Oráculo medio'},
+{level:'中',title:{en:'Middle Sign',zh:'中籤 · 平平淡淡',ja:'中 · 普通',ko:'중 · 보통',fr:'Moyenne chance',es:'Oráculo medio'},
 sections:{
 en:{love:'Nothing changes, nothing breaks. A steady, uneventful chapter. Use the quiet to check in with the person you care about.',work:'Routine week. No breakthroughs, no disasters. Just keep the machine running.',money:'Neutral. What goes out, comes back in roughly the same amount. Not the week to gamble.',health:'Average. A slight tension in the shoulders — a ten-minute stretch will fix it.'},
-zh:{love:'不增不减，平淡过。适合花点时间和在乎的人安静待着，不必搞大动作。',work:'日常一周，没突破也没灾难，维持运转就好。',money:'中性，进进出出差不多。不是冒险的周。',health:'一般般，肩颈有点紧，拉伸十分钟就松了。'},
-ja:{love:'増減なし、穏やか。大切な人のそばで静かに過ごす時間に。',work:'いつもの週。飛躍も災害もない。マシンを回し続けるだけでいい。',money:'中立。出るのは入るのとほぼ同額。ギャンブルの週ではない。',health:'普通。肩が少し凝っている — 10分のストレッチで治る。'},
+zh:{love:'不增不減，平淡過。適合花點時間和在乎的人安靜待着，不必搞大動作。',work:'日常一週，沒突破也沒災難，維持運轉就好。',money:'中性，進進出出差不多。不是冒險的周。',health:'一般般，肩頸有點緊，拉伸十分鐘就鬆了。'},
+ja:{love:'増減なし、穏やか。大切な人のそばで靜かに過ごす時間に。',work:'いつもの週。飛躍も災害もない。マシンを回し続けるだけでいい。',money:'中立。出るのは入るのとほぼ同額。ギャンブルの週ではない。',health:'普通。肩が少し凝っている — 10分のストレッチで治る。'},
 ko:{love:'늘지도 줄지도 없이 잔잔한 한 주도 좋아요. 소중히 여기는 사람 곁에서 조용히 보내는 시간이 좋을 거예요.',work:'하루하루가 평범한 주예요. 큰 돌파도 재앙도 없어요. 기계가 돌아가게 유지하는 게 목표예요.',money:'중립이에요. 나가는 만큼 들어오는 수준이에요. 도박하기엔 어울리지 않는 주예요.',health:'보통이에요. 어깨가 살짝 뭉쳐 있을지도 몰라요 — 10분 스트레칭이면 풀려요.'},
 fr:{love:'Rien ne change, rien ne se brise. Un chapitre calme. Profitez du silence pour vous rapprocher de la personne qui compte.',work:'Semaine de routine. Pas de percée, pas de catastrophe. Continuez à faire tourner la machine.',money:'Neutre. Ce qui sort revient à peu près. Ce n’est pas la semaine pour parier.',health:'Moyen. Légère tension aux épaules — dix minutes d’étirement et c’est réglé.'},
 es:{love:'Nada cambia, nada se rompe. Un capítulo tranquilo. Aprovecha el silencio para acercarte a la persona que cuenta.',work:'Semana de rutina. Sin avances, sin desastres. Solo mantén la máquina funcionando.',money:'Neutral. Lo que sale vuelve casi igual. No es la semana para arriesgar.',health:'Promedio. Tensión leve en los hombros — diez minutos de estiramiento y listo.'}
@@ -204,17 +204,17 @@ es:{love:'Nada cambia, nada se rompe. Un capítulo tranquilo. Aprovecha el silen
 {level:'小吉',title:{en:'Small Fortune',zh:'小吉 · 微光微暖',ja:'小吉 · 微光',ko:'소길 · 은은함',fr:'Petite chance',es:'Pequeña fortuna'},
 sections:{
 en:{love:'A small warm moment. A text you’ve been meaning to send, a hug that’s overdue. Let the little things count.',work:'Not a big win, but a quiet nudge in the right direction. Trust the small signal.',money:'A tiny extra here and there. Not a jackpot, but a coin on the train that adds up over time.',health:'A little self-care goes far today. A warm drink, an early night. Small but real.'},
-zh:{love:'微光微暖，一条没发的消息、一个迟到的拥抱。小事最打动人。',work:'不算大胜，但方向在悄悄对。相信那个小信号。',money:'零散的小进账，不是大奖，但积少成多。',health:'今天一点自我关怀顶大事，热饮一杯、早睡一场，小而实在。'},
-ja:{love:'小さなぬくもり。送ろうとしてたメッセージ、遅れてたハグ。小さなものが一番届く。',work:'大勝利ではないが、正しい方向への静かな合図。小さなサインを信じて。',money:'所々で小さな臨時収入。ジャックポットではないが、時間を重ねると積もる。',health:'小さなセルフケアが今日は大きい。温かい飲み物と早めの休息。'},
+zh:{love:'微光微暖，一條沒發的消息、一個遲到的擁抱。小事最打動人。',work:'不算大勝，但方向在悄悄對。相信那個小信號。',money:'零散的小進賬，不是大獎，但積少成多。',health:'今天一點自我關懷頂大事，熱飲一杯、早睡一場，小而實在。'},
+ja:{love:'小さなぬくもり。送ろうとしてたメッセージ、遅れてたハグ。小さなものが一番屆く。',work:'大勝利ではないが、正しい方向への靜かな合図。小さなサインを信じて。',money:'所々で小さな臨時収入。ジャックポットではないが、時間を重ねると積もる。',health:'小さなセルフケアが今日は大きい。溫かい飲み物と早めの休息。'},
 ko:{love:'미세한 온기예요. 보내려던 메시지, 늦어진 포옹. 작은 것들이 가장 마음을 움직여요.',work:'큰 승리는 아니지만, 방향이 조용히 맞아요. 작은 신호를 믿으세요.',money:'여기저기서 작은 추가 수입이 있어요. 잭팟은 아니지만, 시간을 누적하면 쌓여요.',health:'오늘은 작은 자기 돌봄이 크게 작용해요. 따뜻한 음료와 이른 취침. 작지만 실질적이에요.'},
 fr:{love:'Un petit moment chaud. Un message à envoyer, une étreinte en retard. Laissez les petites choses compter.',work:'Pas une grande victoire, mais un doux signe dans la bonne direction. Faites confiance au petit signal.',money:'De petites retombées ici et là. Pas un jackpot, mais des pièces qui s’additionnent avec le temps.',health:'Un peu de soin de soi pèse lourd aujourd’hui. Une boisson chaude, une soirée tôt. Petit mais réel.'},
 es:{love:'Un pequeño momento cálido. Un mensaje por enviar, un abrazo atrasado. Deja que las cosas pequeñas cuenten.',work:'No es una gran victoria, pero un sutil impulso en la dirección correcta. Confía en la pequeña señal.',money:'Pequeños extra aquí y allá. No es un premio gordo, pero monedas que se acumulan con el tiempo.',health:'Un poco de autocuidado pesa mucho hoy. Una bebida caliente, una noche temprana. Pequeño pero real.'}
 }},
-{level:'凶',title:{en:'Challenge',zh:'下签 · 且行且看',ja:'下 · 慎重',ko:'하 · 신중',fr:'Défi',es:'Desafío'},
+{level:'兇',title:{en:'Challenge',zh:'下籤 · 且行且看',ja:'下 · 慎重',ko:'하 · 신중',fr:'Défi',es:'Desafío'},
 sections:{
 en:{love:'A rough edge shows. Not a breakup, but a friction you’ve been ignoring. Name it before it names you.',work:'Pressure builds. The deadline is real and the margin is thin. Drop the perfectionism, ship the version that’s 80% done.',money:'Tighten the belt. Non-essential spending will sting more this month. Check your subscriptions, cancel the ones you don’t use.',health:'Fatigue is knocking. Your body’s asking for a day off. A walk, a stretch, a longer sleep — say yes to it.'},
-zh:{love:'有点磕碰，不是大灾，是你一直在忍的那股劲儿。说出来，别让情绪替你开口。',work:'压力在涨，deadline 是真的，余量是薄的。别追求完美，先交 8 成版。',money:'勒紧裤腰带，非必要支出这个月会更扎眼。查一下订阅，砍掉不用的。',health:'疲劳在敲门，身体在讨假。走路、拉伸、多睡一会儿——答应它。'},
-ja:{love:'こすれが出やすい一週間。破局というほどでもなく、でもずっと先送りしてきた摩耗がふと顔を上げる。本音が届くか、まずそっと尋ねてみて。',work:'プレッシャーが積もる週。締切は実在し、余裕は薄い。完璧を捨て、8割の形にしてから出す — その順番で。磨きは後回し。',money:'出費が気になる一週間。不必要な支出は特に痛い。サブスクを見直すと、思いの外浮くことが多い。使っていないのは、今日解約していい。',health:'疲れがのしかかる週。体が「休め」と言っているなら、素直に。散歩、ストレッチ、いつもより少し長い眠り — どれかひとつを、今日から。'},
+zh:{love:'有點磕碰，不是大災，是你一直在忍的那股勁兒。說出來，別讓情緒替你開口。',work:'壓力在漲，deadline 是真的，餘量是薄的。別追求完美，先交 8 成版。',money:'勒緊褲腰帶，非必要支出這個月會更扎眼。查一下訂閱，砍掉不用的。',health:'疲勞在敲門，身體在討假。走路、拉伸、多睡一會兒——答應它。'},
+ja:{love:'こすれが出やすい一週間。破局というほどでもなく、でもずっと先送りしてきた摩耗がふと顔を上げる。本音が屆くか、まずそっと尋ねてみて。',work:'プレッシャーが積もる週。締切は実在し、餘裕は薄い。完璧を捨て、8割の形にしてから出す — その順番で。磨きは後回し。',money:'出費が気になる一週間。不必要な支出は特に痛い。サブスクを見直すと、思いの外浮くことが多い。使っていないのは、今日解約していい。',health:'疲れがのしかかる週。體が「休め」と言っているなら、素直に。散歩、ストレッチ、いつもより少し長い眠り — どれかひとつを、今日から。'},
 ko:{love:'미묘한 마찰이 보여요. 헤어짐은 아니지만, 계속 참아온 마모가 있어요. 감정이 먼저 입을 열기 전에, 본인이 먼저 말로 풀어주세요.',work:'압력이 쌓이고 있어요. 마감은 실재하고, 여력은 얇아요. 완벽주의를 내려놓고 80% 완성도 버전부터 내세요.',money:'지출을 조이는 달이에요. 필요 없는 지출이 더 아프게 느껴질 거예요. 구독 항목을 점검해 보세요. 안 쓰는 건 과감히 취소.',health:'피로가 노크 중이에요. 몸이 쉬는 날을 요구하고 있어요. 산책, 스트레칭, 평소보다 한 푼 더 잘 수면 — 거절하지 말고 들어주세요.'},
 fr:{love:'Une arête rugueuse apparaît. Pas une rupture, mais une friction que vous ignorez. Nommez-la avant qu’elle ne vous nomme.',work:'La pression monte. L’échéance est réelle, la marge est fine. Lâchez le perfectionnisme, livrez la version à 80 %.',money:'Serez ceinture. Les dépenses non essentielles piqueront plus ce mois. Vérifiez vos abonnements, annulez ceux que vous n’utilisez pas.',health:'La fatigue frappe à la porte. Votre corps réclame un jour de repos. Une promenade, un étirement, une nuit plus longue — dites oui.'},
 es:{love:'Un borde áspero aparece. No es una ruptura, pero hay una fricción que has ignorado. Nómbrala antes de que te nombre.',work:'La presión sube. El plazo es real y el margen es fino. Suelta el perfeccionismo, entrega la versión al 80 %.',money:'Aprieta el cinturón. El gasto no esencial pinchará más este mes. Revisa tus suscripciones, cancela las que no usas.',health:'El cansancio llama a la puerta. Tu cuerpo pide un día libre. Un paseo, un estiramiento, una noche más larga — diles que sí.'}
@@ -308,7 +308,7 @@ function drawSign(pet){
 }
 function renderSign(sign){
   const r=document.getElementById('result');r.classList.add('show');
-  const lc={大吉:'#ffd700',吉:'#7ecfa0',中:'#8ab4d6',小吉:'#c4a8e0',凶:'#e87070'};
+  const lc={大吉:'#ffd700',吉:'#7ecfa0',中:'#8ab4d6',小吉:'#c4a8e0',兇:'#e87070'};
   document.getElementById('levelChar').textContent=currentLang==='zh'?sign.level:sign.title[currentLang];
   document.getElementById('levelChar').className='char '+(currentLang==='zh'?sign.level:'');
   document.getElementById('levelChar').style.color=lc[sign.level];
@@ -317,7 +317,7 @@ function renderSign(sign){
   const lang=getLang();
   document.getElementById('sectionLabel').textContent=lang.sec[currentSection];
   document.getElementById('sectionText').textContent=sign.sections[currentLang][currentSection];
-  const TONES={soft:()=>currentPet.emoji+' '+(currentLang==='zh'?'我听到了，别急，慢慢来。':'I hear you. Take it slow, okay.'),energetic:()=>currentPet.emoji+' '+(currentLang==='zh'?'冲啊！这签说明你离好事很近！':'Go for it! This sign says good things are near!'),cute:()=>currentPet.emoji+' '+(currentLang==='zh'?'呜…有点小考验，但我会一直陪着你的！':'Aw, a little test, but I\'ll be right here with you!'),gentle:()=>currentPet.emoji+' '+(currentLang==='zh'?'嗯，我懂。深呼吸，一切都会好起来的。':'Mm, I get it. Breathe deep, everything will be okay.'),calm:()=>currentPet.emoji+' '+(currentLang==='zh'?'水往低处流，顺势而为。':'Water flows downhill. Go with the current.'),playful:()=>currentPet.emoji+' '+(currentLang==='zh'?'嘎嘎嘎！别太认真啦，签文是参考，开心最重要！':'Quack quack! Don\'t take it too seriously, the sign\'s just a guide — be happy!'),wise:()=>currentPet.emoji+' '+(currentLang==='zh'?'万物有时，你的时机未到，静心等候。':'All things have their time. Yours hasn\'t come yet. Wait in stillness.'),witty:()=>currentPet.emoji+' '+(currentLang==='zh'?'哈哈，这签我熟。翻译一下：你没那么惨，真的。':'Haha, I know this one. Translation: you\'re not as doomed as you think. Really.')};
+  const TONES={soft:()=>currentPet.emoji+' '+(currentLang==='zh'?'我聽到了，別急，慢慢來。':'I hear you. Take it slow, okay.'),energetic:()=>currentPet.emoji+' '+(currentLang==='zh'?'衝啊！這籤說明你離好事很近！':'Go for it! This sign says good things are near!'),cute:()=>currentPet.emoji+' '+(currentLang==='zh'?'嗚…有點小考驗，但我會一直陪着你的！':'Aw, a little test, but I\'ll be right here with you!'),gentle:()=>currentPet.emoji+' '+(currentLang==='zh'?'嗯，我懂。深呼吸，一切都會好起來的。':'Mm, I get it. Breathe deep, everything will be okay.'),calm:()=>currentPet.emoji+' '+(currentLang==='zh'?'水往低處流，順勢而爲。':'Water flows downhill. Go with the current.'),playful:()=>currentPet.emoji+' '+(currentLang==='zh'?'嘎嘎嘎！別太認真啦，籤文是參考，開心最重要！':'Quack quack! Don\'t take it too seriously, the sign\'s just a guide — be happy!'),wise:()=>currentPet.emoji+' '+(currentLang==='zh'?'萬物有時，你的時機未到，靜心等後。':'All things have their time. Yours hasn\'t come yet. Wait in stillness.'),witty:()=>currentPet.emoji+' '+(currentLang==='zh'?'哈哈，這籤我熟。翻譯一下：你沒那麼慘，真的。':'Haha, I know this one. Translation: you\'re not as doomed as you think. Really.')};
   const dialog=TONES[currentPet.tone]();
   document.getElementById('petDialog').style.display='block';
   document.getElementById('petDialogName').textContent=t('petLabel');
@@ -335,7 +335,7 @@ function switchTone(){
   if(currentSign)renderSign(currentSign);
 }
 
-/* ============ 🖼 成图 ============ */
+/* ============ 🖼 成圖 ============ */
 function makeSignImage(){
   if(!currentSign){alert('Draw a sign first');return}
   const L=getLang();
@@ -344,7 +344,7 @@ function makeSignImage(){
   const ctx=c.getContext('2d');
   ctx.fillStyle='#1a1218';ctx.fillRect(0,0,W,H);
   ctx.fillStyle='#2a1f28';roundRect(ctx,40,40,W-80,H-80,30);ctx.fill();
-  const lc={大吉:'#ffd700',吉:'#7ecfa0',中:'#8ab4d6',小吉:'#c4a8e0',凶:'#e87070'};
+  const lc={大吉:'#ffd700',吉:'#7ecfa0',中:'#8ab4d6',小吉:'#c4a8e0',兇:'#e87070'};
   ctx.fillStyle=lc[currentSign.level];
   const levelText=currentLang==='zh'?currentSign.level:currentSign.title[currentLang];
   ctx.font='bold 200px "PingFang SC","Helvetica Neue",sans-serif';ctx.textAlign='center';
@@ -364,7 +364,7 @@ function makeSignImage(){
 function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 function wrapText(ctx,text,x,y,maxW,lh){let line='',yy=y;for(let i=0;i<text.length;i++){const t=line+text[i];if(ctx.measureText(t).width>maxW&&line){ctx.fillText(line,x,yy);line=text[i];yy+=lh}else line=t}if(line)ctx.fillText(line,x,yy)}
 
-/* ============ 💞 合签 ============ */
+/* ============ 💞 合簽 ============ */
 const MATCH={
   high:['owl×fox','fox×owl','owl×axolotl','axolotl×owl'],
   low:['duck×cat','cat×duck','duck×dog','dog×duck']
@@ -386,14 +386,14 @@ function drawMatch(){
   if(a===b){alert('Pick two different pets');return}
   const key=a+'×'+b,pair=PETS.find(p=>p.id===a),pair2=PETS.find(p=>p.id===b);
   let verdict;
-  if(MATCH.high.includes(key)||MATCH.high.includes(b+'×'+a)) verdict={score:'92%',text:currentLang==='zh'?pair.emoji+' 和 '+pair2.emoji+' 天造地设的一对，凑一起火花带闪电。':pair.emoji+' and '+pair2.emoji+' are a match made in heaven — sparkles guaranteed.'};
-  else if(MATCH.low.includes(key)||MATCH.low.includes(b+'×'+a)) verdict={score:'41%',text:currentLang==='zh'?pair.emoji+' 和 '+pair2.emoji+' 有点难凑，性格差太远，建议各找各的缘。':pair.emoji+' and '+pair2.emoji+' are a stretch — very different energy. Better off on separate paths.'};
-  else verdict={score:'68%',text:currentLang==='zh'?pair.emoji+' 和 '+pair2.emoji+' 属于"处得可以"型，不吵不闹，慢慢养就熟了。':pair.emoji+' and '+pair2.emoji+' get along fine — no drama, just time to grow on each other.'};
+  if(MATCH.high.includes(key)||MATCH.high.includes(b+'×'+a)) verdict={score:'92%',text:currentLang==='zh'?pair.emoji+' 和 '+pair2.emoji+' 天造地設的一對，湊一起火花帶閃電。':pair.emoji+' and '+pair2.emoji+' are a match made in heaven — sparkles guaranteed.'};
+  else if(MATCH.low.includes(key)||MATCH.low.includes(b+'×'+a)) verdict={score:'41%',text:currentLang==='zh'?pair.emoji+' 和 '+pair2.emoji+' 有點難湊，性格差太遠，建議各找各的緣。':pair.emoji+' and '+pair2.emoji+' are a stretch — very different energy. Better off on separate paths.'};
+  else verdict={score:'68%',text:currentLang==='zh'?pair.emoji+' 和 '+pair2.emoji+' 屬於"處得可以"型，不吵不鬧，慢慢養就熟了。':pair.emoji+' and '+pair2.emoji+' get along fine — no drama, just time to grow on each other.'};
   document.getElementById('matchResult').textContent=verdict.score;
   document.getElementById('matchText').textContent=verdict.text;
 }
 
-/* ============ 📸 照片出签 ============ */
+/* ============ 📸 照片出籤 ============ */
 function showPhoto(){
   const panel=document.getElementById('photoPanel');
   panel.classList.toggle('show');
@@ -403,7 +403,7 @@ function signFromData(dataUrl,name){
   let seed=0;const s=dataUrl.slice(0,500)+name;for(let i=0;i<s.length;i++)seed=(seed*31+s.charCodeAt(i))>>>0;
   const sign=SIGNS[seed%SIGNS.length];
   const box=document.getElementById('photoResult');
-  const lc={大吉:'#ffd700',吉:'#7ecfa0',中:'#8ab4d6',小吉:'#c4a8e0',凶:'#e87070'};
+  const lc={大吉:'#ffd700',吉:'#7ecfa0',中:'#8ab4d6',小吉:'#c4a8e0',兇:'#e87070'};
   const levelText=currentLang==='zh'?sign.level:sign.title[currentLang];
   box.innerHTML=`<div style="color:${lc[sign.level]};font-size:2rem;font-weight:700">${levelText}</div><div style="font-weight:700;color:var(--accent);margin:8px 0">${sign.title[currentLang]}</div><div style="color:var(--text);line-height:1.6">${sign.sections[currentLang].love}</div><div style="margin-top:10px;font-size:.8rem;color:var(--muted)">${L.localNote}</div>`;
   saveCodex(sign.level);
