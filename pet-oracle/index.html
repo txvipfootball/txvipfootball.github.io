@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宠灵签 · Pet Oracle</title>
+<style>
+:root{
+  --bg:#0e1017;
+  --bg2:#151824;
+  --card:#1a1f2e;
+  --line:#2a3048;
+  --ink:#e8ecf6;
+  --muted:#8a93ad;
+  --gold:#f5c773;
+  --rose:#ff7aa2;
+  --cyan:#5fe3d0;
+  --violet:#b48cff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #1c2440 0%, transparent 60%),
+    radial-gradient(800px 500px at 80% 110%, #241a33 0%, transparent 55%),
+    var(--bg);
+  display:flex;flex-direction:column;align-items:center;
+  padding:28px 18px 40px;
+}
+.wrap{width:100%;max-width:420px}
+header{text-align:center;margin-bottom:22px}
+.mark{font-size:34px;letter-spacing:2px}
+h1{font-size:1.5rem;font-weight:800;letter-spacing:4px;margin:8px 0 4px;
+   background:linear-gradient(90deg,var(--gold),var(--rose) 55%,var(--cyan));
+   -webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:.85rem;line-height:1.7}
+
+/* pet grid */
+.pet-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 6px}
+.pet{background:var(--card);border:1.5px solid var(--line);border-radius:14px;
+     padding:12px 4px;text-align:center;cursor:pointer;transition:.18s;user-select:none}
+.pet:active{transform:scale(.95)}
+.pet .e{font-size:26px;display:block;margin-bottom:4px;filter:saturate(1.1)}
+.pet .n{font-size:.78rem;color:var(--muted)}
+.pet.on{border-color:var(--gold);background:linear-gradient(180deg,#2a2336,#1a1f2e);
+        box-shadow:0 0 0 3px rgba(245,199,115,.12),0 8px 24px rgba(245,199,115,.14)}
+.pet.on .n{color:var(--ink)}
+.hint{color:var(--muted);font-size:.78rem;text-align:center;margin-top:8px}
+
+/* actions */
+.actions{display:flex;gap:10px;margin:16px 0 4px}
+.actions button{flex:1;border:none;border-radius:12px;padding:13px 6px;font-size:.9rem;
+   font-weight:700;cursor:pointer;transition:.15s;font-family:inherit}
+.actions button:active{transform:scale(.97)}
+.b-draw{background:linear-gradient(90deg,var(--gold),#e69a5a);color:#231a10}
+.b-combine{background:transparent;color:var(--cyan);border:1.5px solid var(--cyan)}
+
+/* result */
+.result{background:var(--card);border:1px solid var(--line);border-radius:18px;
+   padding:24px 20px;margin-top:16px;display:none;animation:pop .4s}
+.result.show{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+.r-top{display:flex;align-items:center;justify-content:space-between}
+.r-pet{font-size:.85rem;color:var(--muted)}
+.level{font-size:1.7rem;font-weight:800;letter-spacing:2px}
+.level.大吉{color:var(--gold)}.level.吉{color:var(--cyan)}
+.level.中{color:var(--muted)}.level.小吉{color:var(--violet)}.level.凶{color:var(--rose)}
+.r-title{font-size:1.15rem;font-weight:700;margin:14px 0 8px;color:var(--ink)}
+.r-text{line-height:1.9;font-size:.92rem;color:#c4ccdf;white-space:pre-line}
+.r-advice{margin-top:14px;padding:12px 14px;border-left:3px solid var(--gold);
+   background:rgba(245,199,115,.07);border-radius:0 10px 10px 0;font-size:.85rem;color:var(--muted)}
+.r-advice b{color:var(--gold);font-weight:700}
+
+/* streak */
+.streak{display:flex;align-items:center;justify-content:space-between;
+   background:var(--bg2);border:1px solid var(--line);border-radius:14px;
+   padding:12px 16px;margin-top:16px;font-size:.82rem}
+.streak .lab{color:var(--muted)}
+.streak .num{font-size:1.35rem;font-weight:800;color:var(--gold)}
+
+/* codex */
+.codex{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
+.cell{aspect-ratio:1;background:var(--bg2);border:1px solid var(--line);border-radius:10px;
+   display:flex;align-items:center;justify-content:center;font-size:1.2rem;filter:grayscale(1) opacity(.35);transition:.2s}
+.cell.lit{filter:none;background:linear-gradient(180deg,#2a2336,#1a1f2e);
+   border-color:var(--gold);box-shadow:0 0 14px rgba(245,199,115,.25)}
+
+footer{margin-top:26px;text-align:center;color:var(--muted);font-size:.72rem;line-height:1.9}
+footer a{color:var(--rose);text-decoration:none}
+.share-row{display:flex;gap:8px;margin-top:14px}
+.share-row button{flex:1;background:transparent;border:1px solid var(--line);color:var(--muted);
+   border-radius:10px;padding:9px;font-size:.8rem;cursor:pointer;font-family:inherit}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="mark">🐾</div>
+    <h1>宠灵签 · Pet Oracle</h1>
+    <p class="sub">选一只宠物，让它替你说今天的运势。<br>也可合双宠，问一段缘分。</p>
+  </header>
+
+  <div class="pet-grid" id="grid"></div>
+  <div class="hint" id="hint">点上方宠物选中，再抽一支签</div>
+
+  <div class="actions">
+    <button class="b-draw" id="drawBtn">抽一支</button>
+    <button class="b-combine" id="combBtn">合双宠</button>
+  </div>
+
+  <div class="result" id="result"></div>
+
+  <div class="streak">
+    <span class="lab">连签天数</span>
+    <span class="num" id="streak">0</span>
+  </div>
+
+  <div class="codex" id="codex" style="display:none"></div>
+
+  <footer>
+    宠灵签 · 仅娱乐参考<br>
+    <a href="/">返回监工看板</a>
+  </footer>
+</div>
+
+<script>
+/* ---- 数据 ---- */
+const PETS=[
+  {id:'cat',e:'🐱',n:'猫'},
+  {id:'dog',e:'🐶',n:'狗'},
+  {id:'rabbit',e:'🐰',n:'兔'},
+  {id:'hamster',e:'🐹',n:'鼠'},
+  {id:'bird',e:'🐦',n:'鸟'},
+  {id:'fish',e:'🐟',n:'鱼'},
+  {id:'chicken',e:'🐔',n:'鸡'},
+  {id:'pig',e:'🐷',n:'猪'}
+];
+const LEVELS=['大吉','吉','中','小吉','凶'];
+const SIGNS={
+  大吉:[
+    '顺水行舟，所求皆如愿。今日放手去做，结果比你想象中更好。',
+    '贵人暗助，难题自解。别犹豫，迈出那一步。',
+    '财气临门，喜事将近。宜开口、宜表达、宜把想做的事说出口。'
+  ],
+  吉:[
+    '稳中有进，小有收获。把眼前事做扎实，后面的好运会接着来。',
+    '心气正顺，适合谈事、适合联络。一句关心的话能暖一个人很久。',
+    '旧事翻新的转机。之前卡住的，今天松一口气。'
+  ],
+  中:[
+    '不温不火，平平稳稳。今天别冒险，守住本分就是赢。',
+    '事缓则圆。别急，节奏慢一点，结果反而更稳。',
+    '得失参半。先问自己真正要什么，再决定要不要追。'
+  ],
+  小吉:[
+    '微光不灭，慢慢来。小进步攒起来，就是大运气。',
+    '适合收尾、适合整理。把该还的还了，腾出空间。',
+    '低调做事，少说多做。今天藏锋芒最稳妥。'
+  ],
+  凶:[
+    '今日宜静不宜动。别签单、别起冲突，先按住。',
+    '逆风天，退一步不丢人。休息、陪伴、充电，都是正事。',
+    '小心冲动消费和口角。重要的事留到明天再说。'
+  ]
+};
+const ADVICE={
+  大吉:['行动','表达','启动'],
+  吉:['深耕','联络','翻旧'],
+  中:['守成','放缓','自问'],
+  小吉:['收尾','整理','藏锋'],
+  凶:['静养','陪伴','按住']
+};
+const COMBINES=[
+  '气场相合，搭档顺。适合一起把一件事做完。',
+  '一刚一柔，互补。有摩擦但磨完更亮。',
+  '各怀心思，先别绑太紧。留点距离更舒服。',
+  '缘分偏淡，强求易累。各自精彩反而好。',
+  '彼此点亮，越处越顺。值得多花时间。'
+];
+
+/* ---- 状态 ---- */
+let sel=[];       // 选中 id
+const KEY='pet_oracle_streak';
+const KEY2='pet_oracle_codex';
+const today=new Date().toISOString().slice(0,10);
+
+const $=s=>document.querySelector(s);
+const grid=$('#grid'),result=$('#result'),hint=$('#hint');
+
+/* render pets */
+grid.innerHTML=PETS.map(p=>`<div class="pet" data-id="${p.id}"><span class="e">${p.e}</span><span class="n">${p.n}</span></div>`).join('');
+grid.addEventListener('click',e=>{
+  const el=e.target.closest('.pet');if(!el)return;
+  const id=el.dataset.id;
+  if(combineMode){
+    if(id===sel[0]){/*toggle first*/sel=[id];el.classList.add('on');hint='再选第二只';}
+    else if(sel.length===1&&id!==sel[0]){sel=[sel[0],id];el.classList.add('on');hint='点「合双宠」看缘分';}
+  }else{
+    document.querySelectorAll('.pet').forEach(x=>x.classList.remove('on'));
+    sel=[id];el.classList.add('on');
+    hint='点「抽一支」出签';
+  }
+});
+
+let combineMode=false;
+$('#combBtn').addEventListener('click',()=>{
+  combineMode=true;
+  document.querySelectorAll('.pet').forEach(x=>x.classList.remove('on'));
+  sel=[];hint='先选第一只宠物';
+});
+$('#drawBtn').addEventListener('click',()=>{
+  combineMode=false;
+  if(sel.length<1){hint='先选一只宠物';return;}
+  drawOne();
+});
+$('#combBtn').addEventListener('click',()=>{});
+
+function pick(){return SIGNS[LEVELS[Math.floor(Math.random()*5)]]}
+
+function drawOne(){
+  const lv=LEVELS[Math.floor(Math.random()*LEVELS.length)];
+  const pool=SIGNS[lv];
+  const text=pool[Math.floor(Math.random()*pool.length)];
+  const adv=ADVICE[lv][Math.floor(Math.random()*ADVICE[lv].length)];
+  const pet=PETS.find(p=>p.id===sel[0]);
+  showResult({
+    pet:`${pet.e} ${pet.n}`,
+    lv, text, adv,
+    combine:false
+  });
+  bumpStreak();
+  lightCodex();
+}
+
+function combineTwo(){
+  if(sel.length<2){hint='先选两只不同的宠物（点宠物，再点合双宠模式）';return;}
+  const a=PETS.find(p=>p.id===sel[0]);
+  const b=PETS.find(p=>p.id===sel[1]);
+  if(a.id===b.id){hint='要选两只不同的';return;}
+  const lv=LEVELS[Math.floor(Math.random()*LEVELS.length)];
+  const text=COMBINES[Math.floor(Math.random()*COMBINES.length)];
+  showResult({
+    pet:`${a.e} ${a.n} × ${b.e} ${b.n}`,
+    lv, text,
+    adv:ADVICE[lv][0],
+    combine:true
+  });
+  bumpStreak();
+}
+$('#combBtn').addEventListener('click',combineTwo);
+
+function showResult(o){
+  result.innerHTML=`
+    <div class="r-top">
+      <div class="r-pet">${o.pet}</div>
+      <div class="level ${o.lv}">${o.lv}</div>
+    </div>
+    <div class="r-title">${o.combine?'双宠合签':'今日之签'}</div>
+    <div class="r-text">${o.text}</div>
+    <div class="r-advice"><b>宜 · ${o.adv}</b> —— 这是今天最该做的一件事。</div>
+    <div class="share-row">
+      <button id="copyBtn">复制签文</button>
+      <button id="againBtn">再抽一次</button>
+    </div>`;
+  result.classList.add('show');
+  hint='';
+  $('#copyBtn').addEventListener('click',async()=>{
+    const t=`【宠灵签 · ${o.lv}】${o.pet}\n${o.text}\n宜·${o.adv}`;
+    try{await navigator.clipboard.writeText(t);toast('已复制');}catch(e){toast('复制失败');}
+  });
+  $('#againBtn').addEventListener('click',()=>{result.classList.remove('show');});
+}
+
+function toast(s){hint=s;}
+
+/* streak: count distinct days, +1 today if new */
+function bumpStreak(){
+  const rec=JSON.parse(localStorage.getItem(KEY)||'{}');
+  const days=Object.keys(rec);
+  if(rec[today])return;
+  rec[today]=1;
+  localStorage.setItem(KEY,JSON.stringify(rec));
+  $('#streak').textContent=Object.keys(rec).length;
+}
+function loadStreak(){
+  const rec=JSON.parse(localStorage.getItem(KEY)||'{}');
+  $('#streak').textContent=Object.keys(rec).length;
+}
+
+/* codex: light cells as days grow */
+function lightCodex(){
+  const days=JSON.parse(localStorage.getItem(KEY)||'{}');
+  const n=Object.keys(days).length;
+  const box=$('#codex');
+  box.style.display='grid';
+  if(!box.children.length){
+    box.innerHTML=Array.from({length:12},()=>`<div class="cell">🐾</div>`).join('');
+  }
+  [...box.children].forEach((c,i)=>c.classList.toggle('lit',i<n));
+}
+
+loadStreak();
+lightCodex();
+</script>
+</body>
+</html>
