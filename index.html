@@ -32,14 +32,30 @@
 ]}
 </script>
 <style>body{margin:0;font-family:system-ui,"PingFang TC","Noto Sans CJK TC",sans-serif;background:#faf8f4;color:#2b2620}main{max-width:760px;margin:0 auto;padding:24px 16px}#card{margin:24px 0;padding:28px;background:#fff;border:2px solid #2b2620;box-shadow:8px 8px 0 #e0552b;text-align:center}#signLine{font-size:40px;font-weight:900;margin:12px 0}#fuzz{font-size:15px;color:#555}a{color:#e0552b}nav{display:flex;gap:12px;justify-content:center;margin:16px 0}h1{font-size:26px;margin:8px 0 4px}p.lead{margin:0 0 16px;color:#555}</style>
+<meta name="google-site-verification" content="PLACEHOLDER_GSC_TOKEN">
 </head>
 <body>
 <nav><a href="/assets/">🎲 抽一簽</a><a href="/pet-oracle/">🐱 寵靈簽</a></nav>
+<div id="langRow" style="display:flex;gap:4px;justify-content:center;margin:12px 0"></div>
 <h1>喵簽 · 簽文監工</h1>
 <p class="lead">不盯開獎機了，只盯你今日該抽哪支貓靈籤。點刷新，換一支。</p>
 <div id="card"><div style="text-align:center"><span id="signLine">炸毛預警：今日多一事不如少一事，收著點。</span><br><span style="font-size:40px;font-weight:900">兇</span><br><span id="stamp">更新於 ——</span><br><button id="refreshBtn" style="margin-top:12px;padding:8px 18px;border:2px solid #2b2620;background:#e0552b;color:#fff;font-size:15px;cursor:pointer">換一支簽</button></div></div>
 <noscript><p style="font-size:13px;color:#888">喵簽簽文監工需要 JavaScript 才能抽籤。抽一簽 → <a href="/assets/">/assets/</a>；寵靈簽 → <a href="/pet-oracle/">/pet-oracle/</a>。</p></noscript>
-<script>const sig=[["炸毛預警：今日多一事不如少一事，收著點。","兇"],["收斂後有甜：下午三點後適合撸貓。","中吉"],["毛線球劫：小心絆倒。","中"],["開機大吉：今日宜抽籤。","大吉"],["尾巴纏繞：有人惦記你。","吉"]];(function(){const al=(navigator.language||'').toLowerCase();let d='zh-T';if(al.startsWith('ja'))d='ja';else if(al.startsWith('ko'))d='ko';else if(al.startsWith('fr'))d='fr';else if(al.startsWith('es'))d='es';else if(al.startsWith('zh'))d=al.includes('tw')||al.includes('hk')? 'zh-T':'zh-S';const cur=d;document.documentElement.lang=cur;const row=document.getElementById('langRow');if(row)row.innerHTML='';const i=Math.floor(Math.random()*sig.length);document.getElementById('signLine').textContent=sig[i][0];document.getElementById('fuzz').textContent=sig[i][1];document.getElementById('stamp').textContent='更新於 '+new Date().toLocaleString();document.getElementById('refreshBtn').onclick=function(e){e.preventDefault();const j=Math.floor(Math.random()*sig.length);document.getElementById('signLine').textContent=sig[j][0];document.getElementById('fuzz').textContent=sig[j][1];document.getElementById('stamp').textContent='更新於 '+new Date().toLocaleString();};})();</script>
+<script>/* i18n: 7 languages */
+const I18N={
+'zh-T':{title:'喵簽 · 簽文監工 — 貓靈籤',lead:'不盯開獎機了，只盯你今日該抽哪支貓靈籤。點刷新，換一支。',refresh:'換一支簽',footer:'喵簽 簽文監工 · 僅娛樂參考',nav1:'🎲 抽一簽',nav2:'🐱 寵靈簽'},
+'en':{title:'Miao Qian · Sig-Watch — Cat Spirit Sig',lead:'Not watching the lottery anymore. Just which cat-spirit sig you should pull today. Tap refresh for another.',refresh:'Pull Another',footer:'Miao Qian Sig-Watch · Entertainment only',nav1:'🎲 Pull Sig',nav2:'🐱 Pet Sig'},
+'ja':{title:'Miao Qian · Sig-Watch — 猫霊簽',lead:'宝くじの監視はやめた。今日どの猫霊簽を引くかが気になるだけ。タップで別の簽を。',refresh:'別の簽を引く',footer:'Miao Qian Sig-Watch · 娯楽のみ',nav1:'🎲 簽を引く',nav2:'🐱 霊簽'},
+'ko':{title:'묘기안 · 서관찰 — 고양靈 簽',lead:'로또 관찰은 그만. 오늘 어떤 고양靈 簽을 뽑아야 할까 싶을 때. 탭해서 다른 簽을.',refresh:'다른 簽 뽑기',footer:'묘기안 서관찰 · 오락용만',nav1:'🎲 簽 뽑기',nav2:'🐱 영 簽'},
+'fr':{title:'Miao Qian · Surveillance des Signes — Signe de Chat Esprit',lead:'Plus de surveillance des loteries. Juste quel signe de chat-esprit tirer aujourd'hui. Touchez pour un autre.',refresh:'Tirer un autre signe',footer:'Miao Qian Surveillance des Signes · Divertissement uniquement',nav1:'🎲 Tirer un signe',nav2:'🐱 Signe Spirituel'},
+'es':{title:'Miao Qian · Vigilancia de Signos — Signo de Gato Espiritual',lead:'Dejo de vigilar las loterías. Solo qué signo de gato espiritual debo sacar hoy. Toca para otro.',refresh:'Sacar otro signo',footer:'Miao Qian Vigilancia de Signos · Solo entretenimiento',nav1:'🎲 Sacar signo',nav2:'🐱 Signo Espiritual'},
+'zh-S':{title:'喵签 · 签文监工 — 猫灵签',lead:'不盯开奖机了，只盯你今日该抽哪支猫灵签。点刷新，换一支。',refresh:'换一支签',footer:'喵签 签文监工 · 仅娱乐参考',nav1:'🎲 抽一签',nav2:'🐱 宠灵签'},
+};
+function applyLang(l){const t=I18N[l]||I18N['zh-T'];document.title=t.title;const ld=document.querySelector('.lead');if(ld)ld.textContent=t.lead;const fb=document.getElementById('refreshBtn');if(fb)fb.textContent=t.refresh;const ft=document.querySelector('footer');if(ft)ft.innerHTML=t.footer+' · <a href="/assets/">'+t.nav1+'</a> · <a href="/pet-oracle/">'+t.nav2+'</a>';const n=document.querySelector('nav');if(n)n.innerHTML='<a href="/assets/">'+t.nav1+'</a><a href="/pet-oracle/">'+t.nav2+'</a>';document.documentElement.lang=l==='zh-T'?'zh-Hant':l;}
+(function(){const al=(navigator.language||'').toLowerCase();let d='zh-T';if(al.startsWith('ja'))d='ja';else if(al.startsWith('ko'))d='ko';else if(al.startsWith('fr'))d='fr';else if(al.startsWith('es'))d='es';else if(al.startsWith('zh'))d=al.includes('tw')||al.includes('hk')?'zh-T':'zh-S';applyLang(d);
+const row=document.getElementById('langRow');if(row){row.innerHTML=Object.keys(I18N).map(k=>'<button data-l="'+k+'" style="padding:2px 8px;font-size:11px;border:1px solid #ccc;background:#fff;cursor:pointer">'+k+'</button>').join('');row.onclick=function(e){if(e.target.dataset.l)applyLang(e.target.dataset.l);};}
+})();
+</script>>
 <footer style="text-align:center;margin:32px 0;color:#888;font-size:12px">喵簽 簽文監工 · 僅娛樂參考 · <a href="/assets/">抽一簽</a> · <a href="/pet-oracle/">寵靈簽</a></footer>
 </body>
 </html>
