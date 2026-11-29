@@ -101,6 +101,7 @@ footer a{color:var(--rose);text-decoration:none}
 .share-row button{flex:1;background:transparent;border:1px solid var(--line);color:var(--muted);
    border-radius:10px;padding:9px;font-size:.8rem;cursor:pointer;font-family:inherit}
 </style>
+<meta name="google-site-verification" content="PLACEHOLDER_GSC_TOKEN">
 </head>
 <body>
 <div class="wrap">
@@ -311,6 +312,21 @@ function lightCodex(){
 
 loadStreak();
 lightCodex();
+</script>
+<script>/* i18n: 7 languages */
+const I18N={
+'zh-T':{title:'寵靈簽 · Pet Oracle',sub:'貓靈簽 · 七國語言 · 純前端隨機',draw:'抽一簽',refresh:'再抽一次',footer:'寵靈簽 貓靈簽 · 僅娛樂參考'},
+'en':{title:'Pet Oracle',sub:'Cat Spirit Sig · 7 Languages · Pure Frontend Random',draw:'Pull a Sig',refresh:'Pull Again',footer:'Pet Oracle Cat Spirit Sig · Entertainment only'},
+'ja':{title:'霊簽 · Pet Oracle',sub:'猫霊簽 · 七言語 · 純フロントエンド ランダム',draw:'簽を引く',refresh:'もう一度',footer:'霊簽 猫霊簽 · 娯楽のみ'},
+'ko':{title:'영 簽 · Pet Oracle',sub:'고양靈 簽 · 7개 언어 · 순수 프론트엔드 랜덤',draw:'簽 뽑기',refresh:'다시 뽑기',footer:'영 簽 고양靈 簽 · 오락용만'},
+'fr':{title:'Signe Spirituel · Pet Oracle',sub:'Signe de Chat Esprit · 7 Langues · Aléatoire Frontend',draw:'Tirer un signe',refresh:'Retirer',footer:'Signe Spirituel Chat Esprit · Divertissement uniquement'},
+'es':{title:'Signo Espiritual · Pet Oracle',sub:'Signo de Gato Espiritual · 7 Idiomas · Aleatorio Frontend',draw:'Sacar signo',refresh:'Otro signo',footer:'Signo Espiritual Gato · Solo entretenimiento'},
+'zh-S':{title:'宠灵签 · Pet Oracle',sub:'猫灵签 · 七种语言 · 纯前端随机',draw:'抽一签',refresh:'再抽一次',footer:'宠灵签 猫灵签 · 仅娱乐参考'},
+};
+function applyLang(l){const t=I18N[l]||I18N['zh-T'];document.title=t.title;document.documentElement.lang=l==='zh-T'?'zh-Hant':l;const st=document.querySelector('#sigTitle')||document.querySelector('h1');if(st)st.textContent=t.title;const sub=document.querySelector('#sigSub')||document.querySelector('h1+*');if(sub&&sub.textContent.includes('七')||sub&&sub.textContent.includes('七'))sub.textContent=t.sub;const db=document.getElementById('drawBtn');if(db)db.textContent=t.draw;const ft=document.querySelector('footer');if(ft)ft.textContent=t.footer;}
+(function(){const al=(navigator.language||'').toLowerCase();let d='zh-T';if(al.startsWith('ja'))d='ja';else if(al.startsWith('ko'))d='ko';else if(al.startsWith('fr'))d='fr';else if(al.startsWith('es'))d='es';else if(al.startsWith('zh'))d=al.includes('tw')||al.includes('hk')?'zh-T':'zh-S';applyLang(d);
+const row=document.getElementById('langRow');if(row){row.innerHTML=Object.keys(I18N).map(k=>'<button data-l="'+k+'" style="padding:2px 8px;font-size:11px;border:1px solid #ccc;background:#fff;cursor:pointer">'+k+'</button>').join('');row.onclick=function(e){if(e.target.dataset.l)applyLang(e.target.dataset.l);};}
+})();
 </script>
 </body>
 </html>
