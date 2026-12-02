@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feline Oracle — Pricing | MiaoQian · felinemoon.com</title>
+<meta name="description" content="Unlock Feline Oracle: HD sign art, all pet skins, and an ad-free experience. One-time $3.99, no subscription.">
+<meta name="generator" content="MiaoQian">
+<meta property="og:title" content="Feline Oracle — Unlock">
+<meta property="og:description" content="HD sign art, all pet skins, ad-free. One-time $3.99, no subscription.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://felinemoon.com/pricing/">
+<meta property="og:image" content="https://felinemoon.com/assets/images/og-pricing.png">
+<link rel="canonical" href="https://felinemoon.com/pricing/">
+</head>
+<body>
+<style>
+:root{--bg:#1a1216;--card:#2a1f26;--card2:#3a2530;--text:#f5eef2;--muted:#a89aaa;--accent:#ff6b8a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+.wrap{max-width:640px;margin:0 auto;padding:40px 20px}
+.paw{font-size:3rem;text-align:center}
+h1{font-size:1.6rem;text-align:center;margin:.3em 0}
+.sub{text-align:center;color:var(--muted);margin-bottom:28px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px}
+.card{background:var(--card);border-radius:12px;padding:18px}
+.card.free{border:1px solid transparent}
+.card.pro{border:2px solid var(--accent);background:var(--card2)}
+.card .tag{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.card .name{font-size:1.1rem;font-weight:700;margin:4px 0}
+.card .price{font-size:1.8rem;font-weight:800}
+.card .per{font-size:.75rem;color:var(--muted)}
+.ul{list-style:none;padding:0;margin:12px 0 0}
+.ul li{font-size:.85rem;padding:5px 0;color:var(--text);opacity:.9}
+.ul li::before{content:"✓ ";color:var(--accent)}
+.btn{display:block;text-align:center;background:var(--accent);color:#1a1216;font-weight:700;
+  border-radius:12px;padding:14px;margin:18px 0 8px;text-decoration:none}
+.note{font-size:.75rem;color:var(--muted);text-align:center;margin:10px 0}
+.policy{font-size:.72rem;color:var(--muted);text-align:center;margin-top:18px;line-height:1.7}
+.policy a{color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:.75rem;margin-top:36px}
+@media(max-width:480px){.cards{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+  <div class="paw">🐾</div>
+  <h1>Feline Oracle</h1>
+  <p class="sub">Daily cat sign · 6 languages · photos stay on your device</p>
+
+  <div class="cards">
+    <div class="card free">
+      <div class="tag">Free</div>
+      <div class="name">Everyday</div>
+      <div class="price">$0</div>
+      <div class="per">always</div>
+      <ul class="ul">
+        <li>Daily sign draw</li>
+        <li>Love / work / money / health</li>
+        <li>Streak + 8-pet codex</li>
+        <li>Save as image (standard)</li>
+      </ul>
+    </div>
+    <div class="card pro">
+      <div class="tag">Unlock</div>
+      <div class="name">Feline Pro</div>
+      <div class="price">$3.99</div>
+      <div class="per">one-time · no subscription</div>
+      <ul class="ul">
+        <li>HD sign art (2× render)</li>
+        <li>All pet skins unlocked</li>
+        <li>Ad-free experience</li>
+        <li>Photo sign + match test</li>
+      </ul>
+      <a class="btn" id="buyBtn" href="https://felinemoon.com/feline-oracle/">Unlock now — $3.99</a>
+      <p class="note">Instant delivery · secure checkout via Paddle</p>
+    </div>
+  </div>
+
+  <p class="note">Prefer to support without unlocking? <a class="note" style="color:#ff6b8a" href="https://ko-fi.com/felinemoon" target="_blank" rel="noopener">☕ Buy me a coffee</a></p>
+
+  <p class="policy">
+    One purchase, permanent access to this device. <strong>14-day money-back</strong> if you change your mind (EU consumers: 14-day withdrawal right; digital-content exemption applies once delivery has started).<br>
+    <a href="https://felinemoon.com/terms/">Terms</a> · <a href="https://felinemoon.com/privacy/">Privacy</a> · <a href="https://felinemoon.com/refund/">Refunds</a>
+  </p>
+
+  <footer>© MiaoQian · Feline Oracle</footer>
+</div>
+
+<script>
+/* Paddle In-App SDK mount point.
+   Until client_id is issued, the button deep-links to the oracle page.
+   On Paddle go-live replace with:
+   var client = new Paddle.Client({client_id:"..."});
+   document.getElementById("buyBtn").addEventListener("click",function(e){
+     e.preventDefault();
+     client.openTransaction({priceId:"..."}).then(function(r){ if(r.closed) checkUnlocked(); });
+   });
+*/
+</script>
+</body>
+</html>
